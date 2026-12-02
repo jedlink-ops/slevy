@@ -23,7 +23,7 @@ Appka (`index.html`) si při otevření načte `data.json`. Ranní úkol soubor 
 - `loy` jen když je potřeba věrnostní karta / aplikace; `note` krátká podmínka
 
 ## fuel
-`{"brand":"Prim","place":"Králův Dvůr, Plzeňská 396","km":1.7,"n95":35.90,"diesel":40.90,"note":null}` – `km` od Berouna, chybějící cena = `null`.
+`{"brand":"Prim","place":"Králův Dvůr, Plzeňská 396","km":1.7,"n95":35.90,"diesel":40.90,"n95Upd":"2026-11-24","dieselUpd":null,"note":null}` – `km` od Berouna, chybějící cena = `null`. `n95Upd`/`dieselUpd` = datum poslední aktualizace ceny (ISO), když ho zdroj uvádí nebo jde dopočítat ze stáří v dnech; jinak `null` a appka ukáže „datum neuvedeno“. Datum nikdy nevymýšlej.
 
 ## eshop
 `{"shop":"Alza","name":"Bosch GSR 12V-15","group":"Bosch GSR 12V-15","price":2990,"orig":3990,"real":18,"ship":0,"url":"https://...","until":"2026-12-06","note":"sleva dne"}`

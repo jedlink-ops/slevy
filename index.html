@@ -101,7 +101,7 @@
         <button data-r="20" aria-pressed="false">do 20 km</button>
       </div>
     </div>
-    <div class="note">Ceny hlásí řidiči na mbenzin.cz a u většiny stanic chybí datum aktualizace, takže se mohou o několik korun lišit. Před jízdou kvůli pár korunám se vyplatí mrknout na aktuální cenu na webu stanice.</div>
+    <div class="note" id="fuelnote"></div>
     <div id="fuelbox"></div>
   </section>
 
@@ -204,7 +204,9 @@
     }
     box.innerHTML=h;
   }
+  function upd(iso){return '<br><span style="color:var(--mute);font-weight:400;font-size:11px">'+(iso?'z '+dm(iso):'datum neuvedeno')+'</span>';}
   function renderFuel(){
+    $("fuelnote").textContent=(DATA.fuelNote||"");
     var rows=DATA.fuel.filter(function(r){return r.km<=state.radius;});
     if(!rows.length){$("fuelbox").innerHTML='<div class="empty">Žádné stanice v datech.</div>';return;}
     var withB=rows.filter(function(r){return r.n95!=null;}),withN=rows.filter(function(r){return r.diesel!=null;});
@@ -215,7 +217,7 @@
       '<div class="offer"><span class="st">Nafta</span><span class="nm">'+esc(cn.brand)+', '+esc(cn.place)+' · '+cn.km.toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minN)+'</span></div></div>';
     h+='<div class="card"><table><thead><tr><th>Stanice</th><th class="n">km</th><th class="n">N95</th><th class="n">Nafta</th></tr></thead><tbody>';
     rows.slice().sort(function(a,b){return a.km-b.km;}).forEach(function(r){
-      h+='<tr><td>'+esc(r.brand)+'<br><span style="color:var(--mute);font-size:12px">'+esc(r.place)+(r.note?' · '+esc(r.note):'')+'</span></td><td class="n">'+r.km.toLocaleString("cs-CZ")+'</td><td class="n'+(r.n95===minB?' min':'')+'">'+(r.n95==null?'–':money(r.n95))+'</td><td class="n'+(r.diesel===minN?' min':'')+'">'+(r.diesel==null?'–':money(r.diesel))+'</td></tr>';
+      h+='<tr><td>'+esc(r.brand)+'<br><span style="color:var(--mute);font-size:12px">'+esc(r.place)+(r.note?' · '+esc(r.note):'')+'</span></td><td class="n">'+r.km.toLocaleString("cs-CZ")+'</td><td class="n'+(r.n95===minB?' min':'')+'">'+(r.n95==null?'–':money(r.n95)+upd(r.n95Upd))+'</td><td class="n'+(r.diesel===minN?' min':'')+'">'+(r.diesel==null?'–':money(r.diesel)+upd(r.dieselUpd))+'</td></tr>';
     });
     $("fuelbox").innerHTML=h+'</tbody></table></div>';
   }

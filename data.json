@@ -1350,7 +1350,9 @@
    "km": 0,
    "n95": 38.29,
    "diesel": 42.7,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "OMV",
@@ -1358,7 +1360,9 @@
    "km": 0.1,
    "n95": 38.29,
    "diesel": 42.7,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Orlen",
@@ -1366,7 +1370,9 @@
    "km": 1.1,
    "n95": 38.9,
    "diesel": 47.2,
-   "note": "cena 8–9 dní stará"
+   "note": null,
+   "n95Upd": "2026-11-24",
+   "dieselUpd": "2026-11-23"
   },
   {
    "brand": "Re FI",
@@ -1374,7 +1380,9 @@
    "km": 1.2,
    "n95": 38.81,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "OMV",
@@ -1382,7 +1390,9 @@
    "km": 1.2,
    "n95": 36.9,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Prim",
@@ -1390,7 +1400,9 @@
    "km": 1.7,
    "n95": 35.9,
    "diesel": 40.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "EuroOil",
@@ -1398,7 +1410,9 @@
    "km": 3.4,
    "n95": 36.9,
    "diesel": 41.5,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "MOL",
@@ -1406,7 +1420,9 @@
    "km": 4.1,
    "n95": 38.29,
    "diesel": 42.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "AVIA",
@@ -1414,7 +1430,9 @@
    "km": 6.5,
    "n95": 37.9,
    "diesel": 42.7,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Silmet",
@@ -1422,7 +1440,9 @@
    "km": 7.7,
    "n95": null,
    "diesel": 41.5,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Benzinka Libečov",
@@ -1430,7 +1450,9 @@
    "km": 7.9,
    "n95": 38.29,
    "diesel": 42.7,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Raufer",
@@ -1438,7 +1460,9 @@
    "km": 8.8,
    "n95": 37.5,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "EuroOil",
@@ -1446,7 +1470,9 @@
    "km": 9.2,
    "n95": 37.9,
    "diesel": 43.2,
-   "note": "cena 8 dní stará"
+   "note": null,
+   "n95Upd": "2026-11-24",
+   "dieselUpd": "2026-11-24"
   },
   {
    "brand": "MOL",
@@ -1454,7 +1480,9 @@
    "km": 9.3,
    "n95": 36.9,
    "diesel": 41.5,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Martin Oil",
@@ -1462,7 +1490,9 @@
    "km": 14.3,
    "n95": 36.9,
    "diesel": 40.5,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Maja Oil",
@@ -1470,7 +1500,9 @@
    "km": 14.4,
    "n95": 37.9,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "EuroOil",
@@ -1478,7 +1510,9 @@
    "km": 14.8,
    "n95": 39.9,
    "diesel": 43.1,
-   "note": null
+   "note": null,
+   "n95Upd": "2026-11-20",
+   "dieselUpd": null
   },
   {
    "brand": "Robin Oil",
@@ -1486,7 +1520,9 @@
    "km": 15.1,
    "n95": 36.5,
    "diesel": 41.2,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Orlen",
@@ -1494,7 +1530,9 @@
    "km": 15.1,
    "n95": 39.9,
    "diesel": 42.5,
-   "note": null
+   "note": null,
+   "n95Upd": "2026-11-19",
+   "dieselUpd": null
   },
   {
    "brand": "Bouda",
@@ -1502,7 +1540,9 @@
    "km": 15.2,
    "n95": 38.29,
    "diesel": 42.7,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Charouz",
@@ -1510,7 +1550,9 @@
    "km": 15.4,
    "n95": 37.9,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Orlen",
@@ -1518,7 +1560,9 @@
    "km": 15.5,
    "n95": 35.9,
    "diesel": 40.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "Šafránka",
@@ -1526,7 +1570,9 @@
    "km": 15.8,
    "n95": 36.89,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": null,
+   "dieselUpd": null
   },
   {
    "brand": "AVIA",
@@ -1534,7 +1580,9 @@
    "km": 15.9,
    "n95": 37.9,
    "diesel": 41.9,
-   "note": null
+   "note": null,
+   "n95Upd": "2026-11-24",
+   "dieselUpd": null
   },
   {
    "brand": "Autostyl",
@@ -1542,7 +1590,9 @@
    "km": 16,
    "n95": 40.9,
    "diesel": 45.9,
-   "note": null
+   "note": null,
+   "n95Upd": "2026-11-23",
+   "dieselUpd": "2026-11-23"
   },
   {
    "brand": "Prim",
@@ -1550,10 +1600,12 @@
    "km": 16.6,
    "n95": 36.9,
    "diesel": 42.9,
-   "note": null
+   "note": null,
+   "n95Upd": "2026-11-24",
+   "dieselUpd": "2026-11-24"
   }
  ],
- "fuelNote": "Ceny hlásí řidiči na mbenzin.cz, u většiny stanic chybí datum aktualizace.",
+ "fuelNote": "Ceny hlásí řidiči na mbenzin.cz. Datum u ceny je stáří podle mbenzin; u většiny stanic server datum neuvádí. Staženo 2. 12. 2026 ráno.",
  "eshop": [
   {
    "shop": "Alza",
@@ -1616,5 +1668,6 @@
    "title": "testado.cz – skutečné slevy (Hlídač shopů)",
    "url": "https://www.testado.cz/black-friday/"
   }
- ]
+ ],
+ "fuelChecked": "2026-12-02"
 }
