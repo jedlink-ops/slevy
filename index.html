@@ -54,6 +54,10 @@
   .chipnote{display:inline-block;font-size:12.5px;font-weight:500;border:1px solid var(--rule);border-radius:3px;padding:0 6px;margin:3px 6px 0 0;color:var(--slate)}
   .chipnote.warn{border-color:var(--red);color:var(--red)}
 
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:5px;background:var(--bc,#444);color:var(--bt,#fff);font:700 .8em var(--cond);margin-right:8px;vertical-align:.1em}
+  .store h2 .nmx{display:flex;align-items:center}
+  .store h2 .badge{color:var(--bt);font:700 16px var(--cond);width:28px;height:28px;margin-right:8px}
+  .dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--bc,#444);margin-right:6px}
   .sect{margin-top:22px}
   .sect>h2{font:700 22px var(--cond);margin:0;border-top:3px solid var(--ink);padding-top:6px}
   .sect>h2 small{font:500 14px var(--sans);color:var(--slate);margin-left:8px}
@@ -147,6 +151,10 @@
   }
   function when(it){return it.f===it.t?"jen "+dm(it.f):"platí "+dm(it.f)+"–"+dm(it.t);}
   function storeList(){var seen={},o=[];DATA.items.forEach(function(i){if(!seen[i.s]){seen[i.s]=1;o.push(i.s);}});return o;}
+  var BR={"Albert":["#00973a","#fff"],"Billa":["#ffd500","#c8102e"],"Kaufland":["#e10915","#fff"],"Lidl":["#0050aa","#ffe000"],"Penny":["#cd1719","#fff"],"Tesco":["#00539f","#fff"]};
+  function bc(s){return BR[s]||["#444","#fff"];}
+  function sty(s){var c=bc(s);return "--bc:"+c[0]+";--bt:"+c[1];}
+  function badge(s){return '<span class="badge" style="'+sty(s)+'" aria-hidden="true">'+esc(s.charAt(0))+'</span>';}
   function chips(it){
     var h="";
     if(it.loy)h+='<span class="chipnote">'+esc(it.loy)+'</span>';
@@ -201,7 +209,7 @@
     $("lede").textContent=stores.length?"Co kde koupit nejlevněji:":"Zkus jiný den v liště nahoře.";
     var h="";
     stores.forEach(function(s){
-      h+='<section class="store"><h2>'+esc(s)+'<span>'+by[s].length+'×</span></h2>';
+      h+='<section class="store" style="'+sty(s)+';border-top-color:var(--bc)"><h2><span class="nmx" style="font:inherit;color:inherit">'+badge(s)+esc(s)+'</span><span>'+by[s].length+'×</span></h2>';
       by[s].sort(function(a,b){return b.save-a.save;}).forEach(function(p){
         var it=p.it;
         h+='<div class="tagrow"><div class="nm">'+esc(DATA.keys[p.k].label)+'<span class="meta">'+esc(it.per)+(it.loy?', '+esc(it.loy):'')+', o '+money(p.save)+' Kč levněji než '+esc(p.vs)+'</span></div>'+
@@ -215,7 +223,7 @@
     if(disc.length){
       h+='<section class="sect"><h2>Největší slevy z letáků</h2>';
       disc.slice(0,5).forEach(function(d){
-        h+='<div class="tagrow"><div class="nm">'+esc(d.it.n.replace(/ ?\([^)]*[−-]\d+ ?%[^)]*\)/,""))+'<span class="meta">'+esc(d.it.s)+', '+esc(d.it.per)+'</span></div><div>'+priceBlock(d.it.p,"")+'<span class="save">−'+d.pct+' %</span></div></div>';
+        h+='<div class="tagrow"><div class="nm">'+esc(d.it.n.replace(/ ?\([^)]*[−-]\d+ ?%[^)]*\)/,""))+'<span class="meta"><span class="dot" style="'+sty(d.it.s)+'"></span>'+esc(d.it.s)+', '+esc(d.it.per)+'</span></div><div>'+priceBlock(d.it.p,"")+'<span class="save">−'+d.pct+' %</span></div></div>';
       });
       h+='</section>';
     }
@@ -233,7 +241,7 @@
     dayStrip("days","data-d");
     var days=allDays(),t=isoToday();
     $("expired").innerHTML=(days.length&&t>days[days.length-1])?'<div class="note">Tyhle letáky už skončily (platily do '+dm(days[days.length-1])+').</div>':"";
-    $("stores").innerHTML=storeList().map(function(s){return '<button class="tog" data-s="'+esc(s)+'" aria-pressed="'+!!state.stores[s]+'">'+esc(s)+'</button>';}).join("");
+    $("stores").innerHTML=storeList().map(function(s){return '<button class="tog" data-s="'+esc(s)+'" aria-pressed="'+!!state.stores[s]+'"><span class="dot" style="'+sty(s)+'"></span>'+esc(s)+'</button>';}).join("");
     Array.prototype.forEach.call(document.querySelectorAll("#mode button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===state.mode);});
     $("noloy").setAttribute("aria-pressed",state.noloy);
   }
@@ -252,7 +260,7 @@
         h+='<div class="cmp"><h3>'+esc(DATA.keys[k].label)+'<small>cena za '+esc(DATA.keys[k].unit.replace("Kč/",""))+'</small></h3>';
         g.forEach(function(it){
           var isBest=it.c===best&&g.length>1&&g[g.length-1].c!==best;
-          h+='<div class="tagrow'+(isBest?' best':'')+'"><div class="nm">'+esc(it.s)+'<span class="meta">'+esc(it.n)+', '+esc(it.per)+(it.loy?', '+esc(it.loy):'')+'</span></div><div>'+priceBlock(it.c,"")+(isBest||it.c===best?"":'<span class="save" style="color:var(--slate)">+'+money(it.c-best)+' Kč</span>')+'</div></div>';
+          h+='<div class="tagrow'+(isBest?' best':'')+'"><div class="nm"><span class="dot" style="'+sty(it.s)+'"></span>'+esc(it.s)+'<span class="meta">'+esc(it.n)+', '+esc(it.per)+(it.loy?', '+esc(it.loy):'')+'</span></div><div>'+priceBlock(it.c,"")+(isBest||it.c===best?"":'<span class="save" style="color:var(--slate)">+'+money(it.c-best)+' Kč</span>')+'</div></div>';
         });
         h+='</div>';
       });
@@ -262,7 +270,7 @@
       var by={};items.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it);});
       storeList().forEach(function(s){
         if(!by[s])return;
-        h+='<section class="store"><h2>'+esc(s)+'<span>'+by[s].length+' akcí</span></h2>';
+        h+='<section class="store" style="'+sty(s)+';border-top-color:var(--bc)"><h2><span class="nmx" style="font:inherit;color:inherit">'+badge(s)+esc(s)+'</span><span>'+by[s].length+' akcí</span></h2>';
         by[s].forEach(function(it){
           h+='<div class="tagrow"><div class="nm">'+esc(it.n)+'<span class="meta">'+esc(it.per)+(it.f===it.t?', jen '+dm(it.f):'')+(it.loy?', '+esc(it.loy):'')+'</span></div><div>'+priceBlock(it.p,"")+'</div></div>';
         });
