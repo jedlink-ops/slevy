@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T07:30:00+01:00",
+ "updated": "2026-12-02T07:55:00+01:00",
  "keys": {
   "kure": {
    "label": "Kuře",
@@ -1554,8 +1554,43 @@
   }
  ],
  "fuelNote": "Ceny hlásí řidiči na mbenzin.cz, u většiny stanic chybí datum aktualizace.",
- "eshop": [],
- "eshopNote": "Zatím žádné ověřené nabídky. Doplní ranní běh.",
+ "eshop": [
+  {
+   "shop": "Alza",
+   "name": "Alza Dny – sleva až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
+   "group": "Alza Dny (kampaň)",
+   "price": null,
+   "until": "2026-12-23",
+   "url": "https://www.alza.cz/alza-dny/e40.htm",
+   "note": "kampaň bez konkrétní ceny; reálnou slevu u produktu ověř na Hlídači shopů"
+  },
+  {
+   "shop": "Alza",
+   "name": "Aku úhlová bruska 125 mm, 18 V, 4 Ah (s nabíječkou a akumulátorem)",
+   "group": "Aku úhlová bruska 125 mm",
+   "price": 2190,
+   "orig": 2790,
+   "url": "https://www.alza.cz/hobby/naradi/vyprodej-akce-sleva/18858962-e0.htm",
+   "note": "štítek Black Friday, aktuálnost ceny nejistá"
+  },
+  {
+   "shop": "Datart",
+   "name": "Kupón 500 Kč při nákupu nad 5 000 Kč",
+   "group": "Datart – kupón",
+   "price": null,
+   "until": "2026-12-09",
+   "note": "údaj z agregátoru kupónů, ne z webu Datartu"
+  },
+  {
+   "shop": "Mall",
+   "name": "Asus Vivobook S14 (notebook)",
+   "group": "Asus Vivobook S14",
+   "price": 17090,
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "note": "z průběžného přehledu Black Friday, dostupnost nejistá"
+  }
+ ],
+ "eshopNote": "Alza, CZC a Datart blokují automatické čtení; sem se dostaly jen kampaně a pár cen z veřejných přehledů. Konkrétní produkty dohledám na požádání.",
  "sources": [
   {
    "title": "kupi.cz – letákové akce týdne",
@@ -1572,6 +1607,14 @@
   {
    "title": "mbenzin.cz – Beroun",
    "url": "https://www.mbenzin.cz/Ceny-benzinu-a-nafty/Beroun"
+  },
+  {
+   "title": "appliste.cz – Alza Dny",
+   "url": "https://www.appliste.cz/black-friday-skoncil-alza-ale-zlevnuje-dal-elektroniku-nabizi-az-o-polovinu-levneji/"
+  },
+  {
+   "title": "testado.cz – skutečné slevy (Hlídač shopů)",
+   "url": "https://www.testado.cz/black-friday/"
   }
  ]
 }

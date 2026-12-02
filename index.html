@@ -231,7 +231,7 @@
     var keys=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b,"cs");});
     var h="";
     keys.forEach(function(k){
-      var arr=g[k].slice().sort(function(a,b){return (a.price+(a.ship||0))-(b.price+(b.ship||0));});
+      var arr=g[k].slice().sort(function(a,b){if(a.price==null)return 1;if(b.price==null)return -1;return (a.price+(a.ship||0))-(b.price+(b.ship||0));});
       h+='<div class="card"><h3>'+esc(k)+'</h3>';
       arr.forEach(function(o,i){
         var meta=[];
@@ -240,8 +240,8 @@
         if(o.ship!=null)meta.push(o.ship===0?'doprava zdarma':'doprava '+money(o.ship)+' Kč');
         if(o.until)meta.push('do '+dm(o.until));
         if(o.note)meta.push(o.note);
-        var isBest=i===0&&arr.length>1;
-        h+='<div class="offer'+(isBest?' best':'')+'"><span class="st">'+esc(o.shop)+'</span><span class="nm">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+(meta.length?' · '+esc(meta.join(' · ')):'')+'</span><span class="pr">'+money(o.price)+'</span></div>';
+        var isBest=i===0&&arr.length>1&&o.price!=null;
+        h+='<div class="offer'+(isBest?' best':'')+'"><span class="st">'+esc(o.shop)+'</span><span class="nm">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+(meta.length?' · '+esc(meta.join(' · ')):'')+'</span><span class="pr">'+(o.price==null?'akce':money(o.price))+'</span></div>';
       });
       h+='</div>';
     });
