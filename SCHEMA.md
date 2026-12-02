@@ -7,8 +7,6 @@ Appka (`index.html`) si při otevření načte `data.json`. Ranní úkol soubor 
   "updated": "2026-12-03T06:30:00+01:00",     // ISO čas aktualizace
   "keys": { "maslo": {"label":"Máslo 250 g","unit":"Kč/250 g"}, ... },   // skupiny pro srovnání obchodů
   "items": [ ... ],      // potraviny z letáků
-  "eshop": [ ... ],      // nabídky e-shopů
-  "eshopNote": "text, když je eshop prázdný",
   "sources": [ {"title":"...","url":"https://..."} ]
 }
 ```
@@ -20,9 +18,3 @@ Appka (`index.html`) si při otevření načte `data.json`. Ranní úkol soubor 
 - `f`, `t` platnost od–do (ISO datum, včetně)
 - `k` klíč skupiny z `keys` – jen když jde stejný produkt srovnat mezi obchody; `c` je cena přepočtená na jednotku skupiny (Kč/kg, Kč/ks, ...)
 - `loy` jen když je potřeba věrnostní karta / aplikace; `note` krátká podmínka
-
-## eshop
-`{"shop":"Alza","name":"Bosch GSR 12V-15","group":"Bosch GSR 12V-15","price":2990,"orig":3990,"real":18,"ship":0,"url":"https://...","until":"2026-12-06","note":"sleva dne"}`
-
-- `group` stejný produkt u více e-shopů se zobrazí v jedné kartě a seřadí podle ceny s dopravou (`ship`)
-- `real` je reálná sleva v % podle historie ceny (Hlídač shopů), když ji jde zjistit

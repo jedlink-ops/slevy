@@ -1343,72 +1343,6 @@
    "t": "2026-12-08"
   }
  ],
- "eshop": [
-  {
-   "cat": "kampan",
-   "sub": "Kampaně a kódy",
-   "shop": "Alza",
-   "name": "Alza Dny: až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
-   "group": "Alza Dny: až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
-   "price": null,
-   "note": "jen vybrané produkty",
-   "url": "https://www.alza.cz/alza-dny/e40.htm",
-   "until": "2026-12-23"
-  },
-  {
-   "cat": "kampan",
-   "sub": "Kampaně a kódy",
-   "shop": "RS Components",
-   "name": "Sleva až 35 % na RS PRO (měření, instalační materiál) do konce prosince",
-   "group": "Sleva až 35 % na RS PRO (měření, instalační materiál) do konce prosince",
-   "price": null,
-   "note": "pro revizní techniky",
-   "url": "https://cz.rs-online.com/web/p/products/A32",
-   "until": "2026-12-31"
-  },
-  {
-   "cat": "naradi",
-   "sub": "Nářadí",
-   "shop": "Bauhaus",
-   "name": "Black+Decker aku příklepová vrtačka BDCHD18KBAFC, 18 V",
-   "group": "Black+Decker aku příklepová vrtačka BDCHD18KBAFC, 18 V",
-   "price": 2600,
-   "orig": 3190,
-   "note": "doprodej",
-   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008"
-  },
-  {
-   "cat": "naradi",
-   "sub": "Nářadí",
-   "shop": "Bauhaus",
-   "name": "Bosch EasyImpact aku příklepová vrtačka 18V-40",
-   "group": "Bosch EasyImpact aku příklepová vrtačka 18V-40",
-   "price": 2290,
-   "note": "jen online",
-   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008"
-  },
-  {
-   "cat": "naradi",
-   "sub": "Nářadí",
-   "shop": "Hornbach",
-   "name": "Makita DHP485RAJ aku příklepový šroubovák 18 V, 2× 2,0 Ah, kufr",
-   "group": "Makita DHP485RAJ aku příklepový šroubovák 18 V, 2× 2,0 Ah, kufr",
-   "price": 5290,
-   "note": "běžná cena",
-   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773"
-  },
-  {
-   "cat": "naradi",
-   "sub": "Nářadí",
-   "shop": "Hornbach",
-   "name": "DeWalt DCD796P2-QW aku vrtací šroubovák 18 V, 2× 5,0 Ah",
-   "group": "DeWalt DCD796P2-QW aku vrtací šroubovák 18 V, 2× 5,0 Ah",
-   "price": 6690,
-   "note": "běžná cena",
-   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773"
-  }
- ],
- "eshopNote": "Alza, CZC, Datart, Mall a Okay blokují automatické čtení, proto tu jsou jen ověřené nabídky z veřejných katalogů a stránek kampaní.",
  "sources": [
   {
    "title": "kupi.cz – letákové akce týdne",
@@ -1421,34 +1355,6 @@
   {
    "title": "arecenze.cz – Penny",
    "url": "https://arecenze.cz/clanky/penny-letak-od-2-prosince-2026-pred-mikulasem-bonbony-jojo-za-1090-kc-kakao-marila-a-nescafe-o-50-levneji"
-  },
-  {
-   "title": "appliste.cz – Alza Dny",
-   "url": "https://www.appliste.cz/black-friday-skoncil-alza-ale-zlevnuje-dal-elektroniku-nabizi-az-o-polovinu-levneji/"
-  },
-  {
-   "title": "hornbach.cz – nářadí",
-   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773"
-  },
-  {
-   "title": "bauhaus.cz – aku šroubováky",
-   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008"
-  },
-  {
-   "title": "zive.cz – přehled slev",
-   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx"
-  },
-  {
-   "title": "alza.cz – Alza Dny",
-   "url": "https://www.alza.cz/alza-dny/e40.htm"
-  },
-  {
-   "title": "RS Components CZ",
-   "url": "https://cz.rs-online.com/web/p/products/A32"
-  },
-  {
-   "title": "chiptron.cz – Alza slevy",
-   "url": "https://chiptron.cz/zaujalo-me-na-alza-slevy-a-novinky-2026/"
   }
  ]
 }

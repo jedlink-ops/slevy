@@ -111,12 +111,6 @@
     <div id="list"></div>
   </section>
 
-  <section id="tools" hidden>
-    <h1>E-shopy</h1>
-    <div class="note" id="eshopnote"></div>
-    <input class="search" type="search" id="q2" placeholder="Hledat: vrtačka, notebook, sluchátka" aria-label="Hledat v e-shopech">
-    <div id="eshopbox"></div>
-  </section>
 
   <p class="foot" id="foot"></p>
 </main>
@@ -124,7 +118,6 @@
 <nav class="nav" aria-label="Sekce"><div role="tablist">
   <button role="tab" data-tab="home" aria-selected="true">Dnes</button>
   <button role="tab" data-tab="food" aria-selected="false">Potraviny</button>
-  <button role="tab" data-tab="tools" aria-selected="false">E-shopy</button>
 </div></nav>
 
 <script>
@@ -227,12 +220,6 @@
       });
       h+='</section>';
     }
-    var es=(DATA.eshop||[]).filter(function(o){return o.cat==="kampan"||o.orig;}).slice(0,3);
-    if(es.length){
-      h+='<section class="sect"><h2>V e-shopech</h2>';
-      es.forEach(function(o){h+=eshopRow(o);});
-      h+='<button class="more" data-go="tools">Všechny nabídky e-shopů</button></section>';
-    }
     $("homebox").innerHTML=h;
   }
 
@@ -280,44 +267,16 @@
     box.innerHTML=h;
   }
 
-  /* ---------- E-shopy ---------- */
-  function eshopRow(o){
-    var meta=[];
-    if(o.orig)meta.push("dříve "+money(o.orig)+" Kč");
-    if(o.until)meta.push("do "+dm(o.until));
-    var name=o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.name)+'</a>':esc(o.name);
-    var tags=(o.bf?'<span class="chipnote warn">Black Friday, platnost nejistá</span>':'')+(o.note?'<span class="chipnote">'+esc(o.note)+'</span>':'');
-    var pr=o.price==null?'<div class="price" style="font-size:22px">akce</div>':priceBlock(o.price,"");
-    var sv=(o.orig&&o.price)?'<span class="save">−'+Math.round((1-o.price/o.orig)*100)+' %</span>':'';
-    return '<div class="tagrow"><div class="nm">'+name+'<span class="meta">'+esc(o.shop)+(meta.length?", "+esc(meta.join(", ")):"")+'</span>'+tags+'</div><div>'+pr+sv+'</div></div>';
-  }
-  function renderEshop(){
-    $("eshopnote").textContent=DATA.eshopNote||"";$("eshopnote").hidden=!DATA.eshopNote;
-    var q=norm(state.q2.trim());
-    var list=(DATA.eshop||[]).filter(function(o){return !q||norm(o.shop+" "+o.name+" "+(o.sub||"")).indexOf(q)>=0;});
-    if(!list.length){$("eshopbox").innerHTML='<div class="empty">Nic nenalezeno.</div>';return;}
-    var order=[],seen={};
-    list.forEach(function(o){var s=o.sub||"Další";if(!seen[s]){seen[s]=1;order.push(s);}});
-    var h="";
-    order.forEach(function(s){
-      var part=list.filter(function(o){return (o.sub||"Další")===s;});
-      h+='<section class="sect"><h2>'+esc(s)+'<small>'+part.length+'</small></h2>';
-      part.forEach(function(o){h+=eshopRow(o);});
-      h+='</section>';
-    });
-    $("eshopbox").innerHTML=h;
-  }
-
   /* ---------- společné ---------- */
   function setTab(t){
     state.tab=t;
-    ["home","food","tools"].forEach(function(id){$(id).hidden=(id!==t);});
+    ["home","food"].forEach(function(id){$(id).hidden=(id!==t);});
     Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t);});
-    if(t==="home")renderHome();if(t==="food")renderFood();if(t==="tools")renderEshop();
+    if(t==="home")renderHome();if(t==="food")renderFood();
     window.scrollTo(0,0);
   }
   function renderAll(){
-    if(state.tab==="home")renderHome();else if(state.tab==="food")renderFood();else renderEshop();
+    if(state.tab==="home")renderHome();else renderFood();
   }
   function init(){
     var days=allDays(),t=isoToday();
@@ -330,7 +289,6 @@
   document.addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b||!DATA)return;
     if(b.hasAttribute("data-tab"))setTab(b.getAttribute("data-tab"));
-    else if(b.hasAttribute("data-go"))setTab(b.getAttribute("data-go"));
     else if(b.hasAttribute("data-hd")){state.day=b.getAttribute("data-hd");renderAll();}
     else if(b.hasAttribute("data-d")){state.day=b.getAttribute("data-d");renderAll();}
     else if(b.hasAttribute("data-s")){var s=b.getAttribute("data-s");state.stores[s]=!state.stores[s];renderAll();}
@@ -338,7 +296,6 @@
     else if(b.id==="noloy"){state.noloy=!state.noloy;renderAll();}
   });
   $("q").addEventListener("input",function(e){state.q=e.target.value;if(DATA)renderFood();});
-  $("q2").addEventListener("input",function(e){state.q2=e.target.value;if(DATA)renderEshop();});
   fetch("data.json?v="+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){DATA=d;init();}).catch(function(err){
     $("headline").textContent="Data se nenačetla";
     $("lede").textContent="Soubor data.json se nepodařilo načíst ("+(err.message||err)+"). Otevři stránku přes web, ne jako soubor z disku.";

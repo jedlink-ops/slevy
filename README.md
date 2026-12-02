@@ -1,6 +1,6 @@
 # Slevy – Hudlice a okolí
 
-Jednostránková appka na procházení akčních letáků (Albert, Billa, Kaufland, Lidl, Penny, Tesco) a nabídek e-shopů.
+Jednostránková appka na procházení akčních letáků (Albert, Billa, Kaufland, Lidl, Penny, Tesco).
 Otevři `index.html` v prohlížeči, žádný build není potřeba.
 
 - **Všechny akce** – výpis po obchodech, filtr na den, obchod a věrnostní kartu
