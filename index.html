@@ -104,6 +104,7 @@
   </section>
 
   <section id="tools" hidden>
+    <div class="note" id="eshopnote"></div>
     <div class="row"><input type="search" id="q2" placeholder="Hledat v e-shopech (vrtačka, jistič, SSD…)"></div>
     <div id="eshopbox"></div>
   </section>
@@ -202,30 +203,28 @@
     }
     box.innerHTML=h;
   }
+  var CATS=[["kampan","Kampaně a kódy"],["naradi","Nářadí (ceny z katalogů)"],["elektro","Elektronika"]];
+  function offerRow(o){
+    var meta=[];
+    if(o.orig)meta.push('dříve '+money(o.orig)+' Kč');
+    if(o.real!=null)meta.push('reálná sleva '+o.real+' %');
+    if(o.ship!=null)meta.push(o.ship===0?'doprava zdarma':'doprava '+money(o.ship)+' Kč');
+    if(o.until)meta.push('do '+dm(o.until));
+    if(o.note)meta.push(o.note);
+    return '<div class="item"><div class="st">'+esc(o.shop)+'</div><div class="mid"><div class="t">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+'</div><div class="m">'+esc(meta.join(" · "))+'</div></div><div class="pr">'+(o.price==null?"akce":money(o.price)+" Kč")+(o.orig&&o.price?'<small class="save">−'+Math.round((1-o.price/o.orig)*100)+' %</small>':"")+'</div></div>';
+  }
   function renderEshop(){
+    $("eshopnote").textContent=DATA.eshopNote||"";
+    $("eshopnote").hidden=!DATA.eshopNote;
     var list=(DATA.eshop||[]),q=norm(state.q2.trim());
     list=list.filter(function(o){return !q||norm(o.shop+" "+o.name+" "+(o.group||"")).indexOf(q)>=0;});
-    if(!list.length){
-      $("eshopbox").innerHTML='<div class="card"><p style="margin:0">'+esc((DATA.eshopNote)||"Zatím tu nic není.")+'</p></div>';
-      return;
-    }
-    var g={};
-    list.forEach(function(o){var k=o.group||o.name;(g[k]=g[k]||[]).push(o);});
-    var keys=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b,"cs");});
+    if(!list.length){$("eshopbox").innerHTML='<div class="empty">Nic nenalezeno.</div>';return;}
     var h="";
-    keys.forEach(function(k){
-      var arr=g[k].slice().sort(function(a,b){if(a.price==null)return 1;if(b.price==null)return -1;return (a.price+(a.ship||0))-(b.price+(b.ship||0));});
-      h+='<div class="card"><h3>'+esc(k)+'</h3>';
-      arr.forEach(function(o,i){
-        var meta=[];
-        if(o.orig)meta.push('dříve '+money(o.orig)+' Kč');
-        if(o.real!=null)meta.push('reálná sleva '+o.real+' %');
-        if(o.ship!=null)meta.push(o.ship===0?'doprava zdarma':'doprava '+money(o.ship)+' Kč');
-        if(o.until)meta.push('do '+dm(o.until));
-        if(o.note)meta.push(o.note);
-        var isBest=i===0&&arr.length>1&&o.price!=null;
-        h+='<div class="offer'+(isBest?' best':'')+'"><span class="st">'+esc(o.shop)+'</span><span class="nm">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+(meta.length?' · '+esc(meta.join(' · ')):'')+'</span><span class="pr">'+(o.price==null?'akce':money(o.price))+'</span></div>';
-      });
+    CATS.forEach(function(c){
+      var part=list.filter(function(o){return (o.cat||"elektro")===c[0];});
+      if(!part.length)return;
+      h+='<div class="card"><h3>'+c[1]+' <small>· '+part.length+'</small></h3>';
+      part.forEach(function(o){h+=offerRow(o);});
       h+='</div>';
     });
     $("eshopbox").innerHTML=h;
@@ -276,12 +275,10 @@
       h+='</div>';
     }
     // e-shopy
-    var es=(DATA.eshop||[]).slice(0,4);
+    var es=(DATA.eshop||[]).filter(function(o){return o.cat==="kampan"||o.orig;}).slice(0,4);
     if(es.length){
-      h+='<div class="card"><h3>E-shopy</h3>';
-      es.forEach(function(o){
-        h+='<div class="offer"><span class="st">'+esc(o.shop)+'</span><span class="nm">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+(o.until?' · do '+dm(o.until):'')+(o.note?' · '+esc(o.note):'')+'</span><span class="pr">'+(o.price==null?'akce':money(o.price))+'</span></div>';
-      });
+      h+='<div class="card"><h3>E-shopy <small>· víc v záložce E-shopy</small></h3>';
+      es.forEach(function(o){h+=offerRow(o);});
       h+='</div>';
     }
     box.innerHTML=h;

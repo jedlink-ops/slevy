@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T07:55:00+01:00",
+ "updated": "2026-12-02T08:05:00+01:00",
  "keys": {
   "kure": {
    "label": "Kuře",
@@ -1345,41 +1345,82 @@
  ],
  "eshop": [
   {
+   "cat": "kampan",
    "shop": "Alza",
-   "name": "Alza Dny – sleva až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
-   "group": "Alza Dny (kampaň)",
+   "name": "Alza Dny – až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
+   "group": "Alza Dny",
    "price": null,
    "until": "2026-12-23",
    "url": "https://www.alza.cz/alza-dny/e40.htm",
-   "note": "kampaň bez konkrétní ceny; reálnou slevu u produktu ověř na Hlídači shopů"
+   "note": "jen vybrané produkty"
   },
   {
+   "cat": "kampan",
+   "shop": "Datart",
+   "name": "Kupón 500 Kč při nákupu nad 5 000 Kč",
+   "group": "Datart kupón",
+   "price": null,
+   "until": "2026-12-09",
+   "note": "údaj z agregátoru kupónů"
+  },
+  {
+   "cat": "naradi",
+   "shop": "Bauhaus",
+   "name": "Black+Decker aku příklepová vrtačka BDCHD18KBAFC, 18 V",
+   "group": "Black+Decker BDCHD18KBAFC",
+   "price": 2600,
+   "orig": 3190,
+   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008",
+   "note": "doprodej"
+  },
+  {
+   "cat": "naradi",
+   "shop": "Bauhaus",
+   "name": "Bosch EasyImpact aku příklepová vrtačka 18V-40",
+   "group": "Bosch EasyImpact 18V-40",
+   "price": 2290,
+   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008",
+   "note": "jen online"
+  },
+  {
+   "cat": "naradi",
+   "shop": "Hornbach",
+   "name": "Makita DHP485RAJ aku příklepový šroubovák 18 V, 2× 2,0 Ah, kufr",
+   "group": "Makita DHP485RAJ",
+   "price": 5290,
+   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773",
+   "note": "běžná cena"
+  },
+  {
+   "cat": "naradi",
+   "shop": "Hornbach",
+   "name": "DeWalt DCD796P2-QW aku vrtací šroubovák 18 V, 2× 5,0 Ah",
+   "group": "DeWalt DCD796P2",
+   "price": 6690,
+   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773",
+   "note": "běžná cena"
+  },
+  {
+   "cat": "naradi",
    "shop": "Alza",
-   "name": "Aku úhlová bruska 125 mm, 18 V, 4 Ah (s nabíječkou a akumulátorem)",
+   "name": "Aku úhlová bruska 125 mm, 18 V, 4 Ah",
    "group": "Aku úhlová bruska 125 mm",
    "price": 2190,
    "orig": 2790,
    "url": "https://www.alza.cz/hobby/naradi/vyprodej-akce-sleva/18858962-e0.htm",
-   "note": "štítek Black Friday, aktuálnost ceny nejistá"
+   "note": "štítek Black Friday, platnost nejistá"
   },
   {
-   "shop": "Datart",
-   "name": "Kupón 500 Kč při nákupu nad 5 000 Kč",
-   "group": "Datart – kupón",
-   "price": null,
-   "until": "2026-12-09",
-   "note": "údaj z agregátoru kupónů, ne z webu Datartu"
-  },
-  {
-   "shop": "Mall",
-   "name": "Asus Vivobook S14 (notebook)",
-   "group": "Asus Vivobook S14",
-   "price": 17090,
-   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
-   "note": "z průběžného přehledu Black Friday, dostupnost nejistá"
+   "cat": "elektro",
+   "shop": "Datart / Alza",
+   "name": "Robotický vysavač Roborock Qrevo S Pro",
+   "group": "Roborock Qrevo S Pro",
+   "price": 7999,
+   "note": "z přehledu Black Friday, platnost nejistá",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx"
   }
  ],
- "eshopNote": "Alza, CZC a Datart blokují automatické čtení; sem se dostaly jen kampaně a pár cen z veřejných přehledů. Konkrétní produkty dohledám na požádání.",
+ "eshopNote": "Alza, CZC, Datart, Mall a Okay blokují automatické čtení, takže vidíš jen to, co je veřejně dohledatelné (kampaně, katalogy Hornbachu a Bauhausu, přehledy slev). Konkrétní produkty dohledám na požádání.",
  "sources": [
   {
    "title": "kupi.cz – letákové akce týdne",
@@ -1398,8 +1439,16 @@
    "url": "https://www.appliste.cz/black-friday-skoncil-alza-ale-zlevnuje-dal-elektroniku-nabizi-az-o-polovinu-levneji/"
   },
   {
-   "title": "testado.cz – skutečné slevy (Hlídač shopů)",
-   "url": "https://www.testado.cz/black-friday/"
+   "title": "hornbach.cz – nářadí",
+   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773"
+  },
+  {
+   "title": "bauhaus.cz – aku šroubováky",
+   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008"
+  },
+  {
+   "title": "zive.cz – přehled slev",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx"
   }
  ]
 }
