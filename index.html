@@ -76,7 +76,6 @@
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="home" aria-selected="true">Dnes</button>
     <button class="tab" role="tab" data-tab="food" aria-selected="false">Potraviny</button>
-    <button class="tab" role="tab" data-tab="fuel" aria-selected="false">Palivo</button>
     <button class="tab" role="tab" data-tab="tools" aria-selected="false">E-shopy</button>
   </div>
 
@@ -102,17 +101,6 @@
     </div>
     <div class="row"><input type="search" id="q" placeholder="Hledat (máslo, kuře, káva…)"></div>
     <div id="list"></div>
-  </section>
-
-  <section id="fuel" hidden>
-    <div class="row" style="align-items:center">
-      <div class="seg" id="radius">
-        <button data-r="10" aria-pressed="true">do 10 km od Berouna</button>
-        <button data-r="20" aria-pressed="false">do 20 km</button>
-      </div>
-    </div>
-    <div class="note" id="fuelnote"></div>
-    <div id="fuelbox"></div>
   </section>
 
   <section id="tools" hidden>
@@ -214,23 +202,6 @@
     }
     box.innerHTML=h;
   }
-  function upd(iso){return '<br><span style="color:var(--mute);font-weight:400;font-size:11px">'+(iso?'z '+dm(iso):'datum neuvedeno')+'</span>';}
-  function renderFuel(){
-    $("fuelnote").textContent=(DATA.fuelNote||"");
-    var rows=DATA.fuel.filter(function(r){return r.km<=state.radius;});
-    if(!rows.length){$("fuelbox").innerHTML='<div class="empty">Žádné stanice v datech.</div>';return;}
-    var withB=rows.filter(function(r){return r.n95!=null;}),withN=rows.filter(function(r){return r.diesel!=null;});
-    var minB=Math.min.apply(null,withB.map(function(r){return r.n95;})),minN=Math.min.apply(null,withN.map(function(r){return r.diesel;}));
-    var cb=withB.filter(function(r){return r.n95===minB;})[0],cn=withN.filter(function(r){return r.diesel===minN;})[0];
-    var h='<div class="card"><h3>Nejlevnější v okruhu '+state.radius+' km</h3>'+
-      '<div class="offer"><span class="st">Natural 95</span><span class="nm">'+esc(cb.brand)+', '+esc(cb.place)+' · '+cb.km.toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minB)+'</span></div>'+
-      '<div class="offer"><span class="st">Nafta</span><span class="nm">'+esc(cn.brand)+', '+esc(cn.place)+' · '+cn.km.toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minN)+'</span></div></div>';
-    h+='<div class="card"><table><thead><tr><th>Stanice</th><th class="n">km</th><th class="n">N95</th><th class="n">Nafta</th></tr></thead><tbody>';
-    rows.slice().sort(function(a,b){return a.km-b.km;}).forEach(function(r){
-      h+='<tr><td>'+esc(r.brand)+'<br><span style="color:var(--mute);font-size:12px">'+esc(r.place)+(r.note?' · '+esc(r.note):'')+'</span></td><td class="n">'+r.km.toLocaleString("cs-CZ")+'</td><td class="n'+(r.n95===minB?' min':'')+'">'+(r.n95==null?'–':money(r.n95)+upd(r.n95Upd))+'</td><td class="n'+(r.diesel===minN?' min':'')+'">'+(r.diesel==null?'–':money(r.diesel)+upd(r.dieselUpd))+'</td></tr>';
-    });
-    $("fuelbox").innerHTML=h+'</tbody></table></div>';
-  }
   function renderEshop(){
     var list=(DATA.eshop||[]),q=norm(state.q2.trim());
     list=list.filter(function(o){return !q||norm(o.shop+" "+o.name+" "+(o.group||"")).indexOf(q)>=0;});
@@ -304,16 +275,6 @@
       });
       h+='</div>';
     }
-    // palivo
-    var rows=DATA.fuel.filter(function(r){return r.km<=10;});
-    if(rows.length){
-      var wb=rows.filter(function(r){return r.n95!=null;}),wn=rows.filter(function(r){return r.diesel!=null;});
-      var mb=Math.min.apply(null,wb.map(function(r){return r.n95;})),mnn=Math.min.apply(null,wn.map(function(r){return r.diesel;}));
-      var cb=wb.filter(function(r){return r.n95===mb;})[0],cn=wn.filter(function(r){return r.diesel===mnn;})[0];
-      h+='<div class="card"><h3>Tankování <small>· do 10 km od Berouna</small></h3>'+
-        '<div class="offer"><span class="st">Natural 95</span><span class="nm">'+esc(cb.brand)+', '+esc(cb.place)+' · '+cb.km.toLocaleString("cs-CZ")+' km · '+(cb.n95Upd?'cena z '+dm(cb.n95Upd):'datum neuvedeno')+'</span><span class="pr">'+money(mb)+'</span></div>'+
-        '<div class="offer"><span class="st">Nafta</span><span class="nm">'+esc(cn.brand)+', '+esc(cn.place)+' · '+cn.km.toLocaleString("cs-CZ")+' km · '+(cn.dieselUpd?'cena z '+dm(cn.dieselUpd):'datum neuvedeno')+'</span><span class="pr">'+money(mnn)+'</span></div></div>';
-    }
     // e-shopy
     var es=(DATA.eshop||[]).slice(0,4);
     if(es.length){
@@ -327,10 +288,9 @@
   }
   function setTab(t){
     state.tab=t;
-    ["home","food","fuel","tools"].forEach(function(id){$(id).hidden=(id!==t);});
+    ["home","food","tools"].forEach(function(id){$(id).hidden=(id!==t);});
     Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t);});
     if(t==="home")renderHome();
-    if(t==="fuel")renderFuel();
     if(t==="tools")renderEshop();
   }
   function renderAll(){
@@ -340,7 +300,7 @@
   }
   function renderFoot(){
     var u=new Date(DATA.updated);
-    $("upd").textContent="Aktualizováno "+(isNaN(u)?DATA.updated:u.toLocaleString("cs-CZ",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}))+" · letáky řetězců, e-shopy, ceny paliv u Berouna";
+    $("upd").textContent="Aktualizováno "+(isNaN(u)?DATA.updated:u.toLocaleString("cs-CZ",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}))+" · letáky řetězců a e-shopy";
     var f="Zdroje: "+(DATA.sources||[]).map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+'</a>';}).join(" · ")+". Akce platí do vyprodání zásob.";
     $("foot").innerHTML=f;
   }
@@ -358,7 +318,6 @@
     else if(b.hasAttribute("data-s")){var s=b.getAttribute("data-s");state.stores[s]=!state.stores[s];renderAll();}
     else if(b.hasAttribute("data-m")){state.mode=b.getAttribute("data-m");renderAll();}
     else if(b.id==="noloy"){state.noloy=!state.noloy;renderAll();}
-    else if(b.hasAttribute("data-r")){state.radius=+b.getAttribute("data-r");Array.prototype.forEach.call(document.querySelectorAll("#radius button"),function(x){x.setAttribute("aria-pressed",x===b);});renderFuel();}
   });
   $("q").addEventListener("input",function(e){state.q=e.target.value;if(DATA)renderFood();});
   $("q2").addEventListener("input",function(e){state.q2=e.target.value;if(DATA)renderEshop();});
