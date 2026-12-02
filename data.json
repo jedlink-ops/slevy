@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:05:00+01:00",
+ "updated": "2026-12-02T08:20:00+01:00",
  "keys": {
   "kure": {
    "label": "Kuře",
@@ -1346,81 +1346,243 @@
  "eshop": [
   {
    "cat": "kampan",
+   "sub": "Kampaně a kódy",
    "shop": "Alza",
-   "name": "Alza Dny – až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
-   "group": "Alza Dny",
+   "name": "Alza Dny: až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
+   "group": "Alza Dny: až 50 % na vybrané notebooky, kávovary, sluchátka (kód ALZADNY50)",
    "price": null,
-   "until": "2026-12-23",
+   "note": "jen vybrané produkty",
    "url": "https://www.alza.cz/alza-dny/e40.htm",
-   "note": "jen vybrané produkty"
+   "until": "2026-12-23"
   },
   {
    "cat": "kampan",
+   "sub": "Kampaně a kódy",
+   "shop": "RS Components",
+   "name": "Sleva až 35 % na RS PRO (měření, instalační materiál) do konce prosince",
+   "group": "Sleva až 35 % na RS PRO (měření, instalační materiál) do konce prosince",
+   "price": null,
+   "note": "pro revizní techniky",
+   "url": "https://cz.rs-online.com/web/p/products/A32",
+   "until": "2026-12-31"
+  },
+  {
+   "cat": "kampan",
+   "sub": "Kampaně a kódy",
    "shop": "Datart",
    "name": "Kupón 500 Kč při nákupu nad 5 000 Kč",
-   "group": "Datart kupón",
+   "group": "Kupón 500 Kč při nákupu nad 5 000 Kč",
    "price": null,
-   "until": "2026-12-09",
-   "note": "údaj z agregátoru kupónů"
+   "note": "údaj z agregátoru kupónů",
+   "until": "2026-12-09"
   },
   {
    "cat": "naradi",
+   "sub": "Nářadí",
    "shop": "Bauhaus",
    "name": "Black+Decker aku příklepová vrtačka BDCHD18KBAFC, 18 V",
-   "group": "Black+Decker BDCHD18KBAFC",
+   "group": "Black+Decker aku příklepová vrtačka BDCHD18KBAFC, 18 V",
    "price": 2600,
    "orig": 3190,
-   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008",
-   "note": "doprodej"
+   "note": "doprodej",
+   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008"
   },
   {
    "cat": "naradi",
+   "sub": "Nářadí",
    "shop": "Bauhaus",
    "name": "Bosch EasyImpact aku příklepová vrtačka 18V-40",
-   "group": "Bosch EasyImpact 18V-40",
+   "group": "Bosch EasyImpact aku příklepová vrtačka 18V-40",
    "price": 2290,
-   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008",
-   "note": "jen online"
+   "note": "jen online",
+   "url": "https://www.bauhaus.cz/aku-sroubovaky-a-aku-vrtacky-245008"
   },
   {
    "cat": "naradi",
+   "sub": "Nářadí",
    "shop": "Hornbach",
    "name": "Makita DHP485RAJ aku příklepový šroubovák 18 V, 2× 2,0 Ah, kufr",
-   "group": "Makita DHP485RAJ",
+   "group": "Makita DHP485RAJ aku příklepový šroubovák 18 V, 2× 2,0 Ah, kufr",
    "price": 5290,
-   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773",
-   "note": "běžná cena"
+   "note": "běžná cena",
+   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773"
   },
   {
    "cat": "naradi",
+   "sub": "Nářadí",
    "shop": "Hornbach",
    "name": "DeWalt DCD796P2-QW aku vrtací šroubovák 18 V, 2× 5,0 Ah",
-   "group": "DeWalt DCD796P2",
+   "group": "DeWalt DCD796P2-QW aku vrtací šroubovák 18 V, 2× 5,0 Ah",
    "price": 6690,
-   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773",
-   "note": "běžná cena"
+   "note": "běžná cena",
+   "url": "https://www.hornbach.cz/c/stroje-naradi-a-dilna/naradi/S12773"
   },
   {
    "cat": "naradi",
+   "sub": "Nářadí",
    "shop": "Alza",
    "name": "Aku úhlová bruska 125 mm, 18 V, 4 Ah",
-   "group": "Aku úhlová bruska 125 mm",
+   "group": "Aku úhlová bruska 125 mm, 18 V, 4 Ah",
    "price": 2190,
    "orig": 2790,
+   "note": "štítek Black Friday",
    "url": "https://www.alza.cz/hobby/naradi/vyprodej-akce-sleva/18858962-e0.htm",
-   "note": "štítek Black Friday, platnost nejistá"
+   "bf": true
   },
   {
    "cat": "elektro",
+   "sub": "Notebooky",
+   "shop": "Datart",
+   "name": "Asus Vivobook 15 X1504MA",
+   "group": "Asus Vivobook 15 X1504MA",
+   "price": 12890,
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Notebooky",
+   "shop": "Mall",
+   "name": "Asus Vivobook 16 X1605VA",
+   "group": "Asus Vivobook 16 X1605VA",
+   "price": 14690,
+   "note": "nejlepší notebook do 14 tisíc",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Notebooky",
+   "shop": "Mall",
+   "name": "Asus Vivobook S14",
+   "group": "Asus Vivobook S14",
+   "price": 17090,
+   "note": "jinde kolem 22 000 Kč",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Telefony a hodinky",
+   "shop": "Mall",
+   "name": "Apple iPhone 17, 256 GB",
+   "group": "Apple iPhone 17, 256 GB",
+   "price": 22760,
+   "note": "nejlevněji z obchodů s českou distribucí",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Telefony a hodinky",
+   "shop": "Mall",
+   "name": "Apple Watch Ultra 4, černý titan",
+   "group": "Apple Watch Ultra 4, černý titan",
+   "price": 19977,
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Televize",
+   "shop": "Mall",
+   "name": "Chytrá televize Chiq 40QA10",
+   "group": "Chytrá televize Chiq 40QA10",
+   "price": 3420,
+   "note": "−50 %",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Televize",
+   "shop": "Planeo",
+   "name": "OLED televize Samsung QE65S83H, 65\"",
+   "group": "OLED televize Samsung QE65S83H, 65\"",
+   "price": 19490,
+   "note": "−20 %",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Zvuk",
+   "shop": "Alza",
+   "name": "Marshall Major V, bezdrátová sluchátka s ANC",
+   "group": "Marshall Major V, bezdrátová sluchátka s ANC",
+   "price": 4499,
+   "orig": 6199,
+   "url": "https://www.alza.cz/tv-foto-audio-video/vyprodej-akce-sleva/18852655-e0.htm",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Zvuk",
+   "shop": "Alza",
+   "name": "AlzaPower Boost Pro ANC, špuntová sluchátka",
+   "group": "AlzaPower Boost Pro ANC, špuntová sluchátka",
+   "price": 599,
+   "orig": 999,
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Zvuk",
+   "shop": "Alza",
+   "name": "SteelSeries Arctis Nova 5 Wireless, herní sluchátka",
+   "group": "SteelSeries Arctis Nova 5 Wireless, herní sluchátka",
+   "price": 2619,
+   "orig": 3749,
+   "url": "https://www.alza.cz/tv-foto-audio-video/vyprodej-akce-sleva/18852655-e0.htm",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Zvuk",
+   "shop": "Alza",
+   "name": "JBL sluchátka (model v přehledu neuveden)",
+   "group": "JBL sluchátka (model v přehledu neuveden)",
+   "price": 1290,
+   "note": "−50 %",
+   "url": "https://chiptron.cz/zaujalo-me-na-alza-slevy-a-novinky-2026/",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Počítačové příslušenství",
+   "shop": "Mall",
+   "name": "Interní SSD Goodram CX400 Gen. 2, 512 GB",
+   "group": "Interní SSD Goodram CX400 Gen. 2, 512 GB",
+   "price": 1454,
+   "note": "nejlevnější 512GB SSD",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Počítačové příslušenství",
+   "shop": "Alza",
+   "name": "Klávesnice Eternico K502",
+   "group": "Klávesnice Eternico K502",
+   "price": 539,
+   "note": "historicky nejnižší cena",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
+  },
+  {
+   "cat": "elektro",
+   "sub": "Domácnost",
    "shop": "Datart / Alza",
    "name": "Robotický vysavač Roborock Qrevo S Pro",
-   "group": "Roborock Qrevo S Pro",
+   "group": "Robotický vysavač Roborock Qrevo S Pro",
    "price": 7999,
-   "note": "z přehledu Black Friday, platnost nejistá",
-   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx"
+   "note": "−25 %",
+   "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx",
+   "bf": true
   }
  ],
- "eshopNote": "Alza, CZC, Datart, Mall a Okay blokují automatické čtení, takže vidíš jen to, co je veřejně dohledatelné (kampaně, katalogy Hornbachu a Bauhausu, přehledy slev). Konkrétní produkty dohledám na požádání.",
+ "eshopNote": "Alza, CZC, Datart, Mall a Okay blokují automatické čtení. Ceny níže jsou z veřejných přehledů a katalogů; položky označené Black Friday mohly po 30. 11. skončit.",
  "sources": [
   {
    "title": "kupi.cz – letákové akce týdne",
@@ -1449,6 +1611,18 @@
   {
    "title": "zive.cz – přehled slev",
    "url": "https://www.zive.cz/clanky/black-friday-2026/sc-3-a-244154/default.aspx"
+  },
+  {
+   "title": "alza.cz – Alza Dny",
+   "url": "https://www.alza.cz/alza-dny/e40.htm"
+  },
+  {
+   "title": "RS Components CZ",
+   "url": "https://cz.rs-online.com/web/p/products/A32"
+  },
+  {
+   "title": "chiptron.cz – Alza slevy",
+   "url": "https://chiptron.cz/zaujalo-me-na-alza-slevy-a-novinky-2026/"
   }
  ]
 }
