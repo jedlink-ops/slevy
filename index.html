@@ -62,6 +62,10 @@
   .foot{color:var(--mute);font-size:12px;margin-top:22px}
   .foot a, .linkrow a{color:var(--accent)}
   .linkrow{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .hero{background:var(--accent-bg);border-radius:14px;padding:12px 14px;margin:10px 0}
+  .hero b{color:var(--accent)}
+  .hero .big{font-size:18px;font-weight:700;margin:0 0 2px}
+  .save{color:var(--accent);font-size:12px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -70,12 +74,18 @@
   <p class="sub" id="upd">Načítám data…</p>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="food" aria-selected="true">Potraviny</button>
+    <button class="tab" role="tab" data-tab="home" aria-selected="true">Dnes</button>
+    <button class="tab" role="tab" data-tab="food" aria-selected="false">Potraviny</button>
     <button class="tab" role="tab" data-tab="fuel" aria-selected="false">Palivo</button>
     <button class="tab" role="tab" data-tab="tools" aria-selected="false">E-shopy</button>
   </div>
 
-  <section id="food">
+  <section id="home">
+    <div class="row" style="align-items:center"><span class="lbl" style="margin:0">Den:</span><span id="homedays" class="row" style="margin:0"></span></div>
+    <div id="homebox"></div>
+  </section>
+
+  <section id="food" hidden>
     <div class="lbl">Den</div>
     <div class="row" id="days"></div>
     <div id="expired"></div>
@@ -249,15 +259,82 @@
     });
     $("eshopbox").innerHTML=h;
   }
+  function renderHome(){
+    var days=allDays(),t=isoToday(),box=$("homebox");
+    var hd="";
+    days.forEach(function(d){hd+='<button class="chip" data-hd="'+d+'" aria-pressed="'+(state.day===d)+'">'+WD[pd(d).getDay()]+" "+dm(d)+(d===t?" (dnes)":"")+'</button>';});
+    $("homedays").innerHTML=hd;
+    var items=DATA.items.filter(function(it){return it.f<=state.day&&it.t>=state.day;});
+    var groups={};
+    items.forEach(function(it){if(it.k&&DATA.keys[it.k]){(groups[it.k]=groups[it.k]||[]).push(it);}});
+    var picks=[];
+    Object.keys(groups).forEach(function(k){
+      var g=groups[k];if(g.length<2)return;
+      var mn=Math.min.apply(null,g.map(function(x){return x.c;})),mx=Math.max.apply(null,g.map(function(x){return x.c;}));
+      var worst=g.filter(function(x){return x.c===mx;})[0];
+      if(mx===mn)return;
+      g.filter(function(x){return x.c===mn;}).forEach(function(x){picks.push({it:x,k:k,save:mx-mn,vs:worst.s});});
+    });
+    var by={};
+    picks.forEach(function(p){(by[p.it.s]=by[p.it.s]||[]).push(p);});
+    var stores=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length;});
+    var h="";
+    if(stores.length){
+      h+='<div class="hero"><p class="big">Nejvíc se vyplatí: '+stores.slice(0,3).map(function(s){return esc(s)+' ('+by[s].length+')';}).join(", ")+'</p><span>Čísla v závorce = počet položek, které jsou dnes právě tam nejlevnější (jen tam, kde je mezi obchody rozdíl).</span></div>';
+      stores.forEach(function(s){
+        h+='<div class="card"><h3>'+esc(s)+' <small>· '+by[s].length+' nejlevnějších položek</small></h3>';
+        by[s].sort(function(a,b){return b.save-a.save;}).forEach(function(p){
+          var it=p.it;
+          h+='<div class="item"><div class="mid"><div class="t">'+esc(DATA.keys[p.k].label)+'</div><div class="m">'+esc(it.n)+' · '+esc(it.per)+' · '+when(it,days)+tagHtml(it)+'</div></div>'+
+             '<div class="pr">'+money(it.c)+' <small>'+esc(DATA.keys[p.k].unit)+'</small>'+(p.save>0?'<small class="save">o '+money(p.save)+' levněji než '+esc(p.vs)+'</small>':'')+'</div></div>';
+        });
+        h+='</div>';
+      });
+    }else{
+      h+='<div class="empty">Pro tenhle den nemám co porovnat.</div>';
+    }
+    // největší slevy podle letáku
+    var disc=[];
+    items.forEach(function(it){var m=/[−-](\d+) ?%/.exec(it.n);if(m)disc.push({it:it,pct:+m[1]});});
+    disc.sort(function(a,b){return b.pct-a.pct;});
+    if(disc.length){
+      h+='<div class="card"><h3>Největší slevy podle letáku</h3>';
+      disc.slice(0,8).forEach(function(d){
+        h+='<div class="item"><div class="st">'+esc(d.it.s)+'</div><div class="mid"><div class="t">'+esc(d.it.n.replace(/ ?\([^)]*[−-]\d+ ?%[^)]*\)/,""))+'</div><div class="m">'+esc(d.it.per)+' · '+when(d.it,days)+'</div></div><div class="pr">'+money(d.it.p)+' Kč<small class="save">−'+d.pct+' %</small></div></div>';
+      });
+      h+='</div>';
+    }
+    // palivo
+    var rows=DATA.fuel.filter(function(r){return r.km<=10;});
+    if(rows.length){
+      var wb=rows.filter(function(r){return r.n95!=null;}),wn=rows.filter(function(r){return r.diesel!=null;});
+      var mb=Math.min.apply(null,wb.map(function(r){return r.n95;})),mnn=Math.min.apply(null,wn.map(function(r){return r.diesel;}));
+      var cb=wb.filter(function(r){return r.n95===mb;})[0],cn=wn.filter(function(r){return r.diesel===mnn;})[0];
+      h+='<div class="card"><h3>Tankování <small>· do 10 km od Berouna</small></h3>'+
+        '<div class="offer"><span class="st">Natural 95</span><span class="nm">'+esc(cb.brand)+', '+esc(cb.place)+' · '+cb.km.toLocaleString("cs-CZ")+' km · '+(cb.n95Upd?'cena z '+dm(cb.n95Upd):'datum neuvedeno')+'</span><span class="pr">'+money(mb)+'</span></div>'+
+        '<div class="offer"><span class="st">Nafta</span><span class="nm">'+esc(cn.brand)+', '+esc(cn.place)+' · '+cn.km.toLocaleString("cs-CZ")+' km · '+(cn.dieselUpd?'cena z '+dm(cn.dieselUpd):'datum neuvedeno')+'</span><span class="pr">'+money(mnn)+'</span></div></div>';
+    }
+    // e-shopy
+    var es=(DATA.eshop||[]).slice(0,4);
+    if(es.length){
+      h+='<div class="card"><h3>E-shopy</h3>';
+      es.forEach(function(o){
+        h+='<div class="offer"><span class="st">'+esc(o.shop)+'</span><span class="nm">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+(o.until?' · do '+dm(o.until):'')+(o.note?' · '+esc(o.note):'')+'</span><span class="pr">'+(o.price==null?'akce':money(o.price))+'</span></div>';
+      });
+      h+='</div>';
+    }
+    box.innerHTML=h;
+  }
   function setTab(t){
     state.tab=t;
-    ["food","fuel","tools"].forEach(function(id){$(id).hidden=(id!==t);});
+    ["home","food","fuel","tools"].forEach(function(id){$(id).hidden=(id!==t);});
     Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t);});
+    if(t==="home")renderHome();
     if(t==="fuel")renderFuel();
     if(t==="tools")renderEshop();
   }
   function renderAll(){
-    renderDays();renderStores();renderFood();
+    renderDays();renderStores();renderFood();renderHome();
     Array.prototype.forEach.call(document.querySelectorAll("#mode button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===state.mode);});
     $("noloy").setAttribute("aria-pressed",state.noloy);
   }
@@ -276,6 +353,7 @@
   document.addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b||!DATA)return;
     if(b.hasAttribute("data-tab"))setTab(b.getAttribute("data-tab"));
+    else if(b.hasAttribute("data-hd")){state.day=b.getAttribute("data-hd");renderAll();}
     else if(b.hasAttribute("data-d")){state.day=b.getAttribute("data-d");renderAll();}
     else if(b.hasAttribute("data-s")){var s=b.getAttribute("data-s");state.stores[s]=!state.stores[s];renderAll();}
     else if(b.hasAttribute("data-m")){state.mode=b.getAttribute("data-m");renderAll();}
