@@ -1,0 +1,1577 @@
+{
+ "updated": "2026-12-02T07:30:00+01:00",
+ "keys": {
+  "kure": {
+   "label": "Kuře",
+   "unit": "Kč/kg"
+  },
+  "krkovice": {
+   "label": "Vepřová krkovice bez kosti",
+   "unit": "Kč/kg"
+  },
+  "maslo": {
+   "label": "Máslo 250 g",
+   "unit": "Kč/250 g"
+  },
+  "banany": {
+   "label": "Banány",
+   "unit": "Kč/kg"
+  },
+  "mandarinky": {
+   "label": "Mandarinky",
+   "unit": "Kč/kg"
+  },
+  "pomerance": {
+   "label": "Pomeranče",
+   "unit": "Kč/kg"
+  },
+  "vejce": {
+   "label": "Vejce (M, z podestýlky)",
+   "unit": "Kč/ks"
+  },
+  "kinder": {
+   "label": "Kinder Surprise 20 g",
+   "unit": "Kč/ks"
+  },
+  "sekt": {
+   "label": "Bohemia Sekt 0,75 l",
+   "unit": "Kč/láhev"
+  },
+  "hermelin": {
+   "label": "Sedlčanský hermelín 100 g",
+   "unit": "Kč/100 g"
+  },
+  "smetana": {
+   "label": "Smetana ke šlehání 200 g",
+   "unit": "Kč/ks"
+  },
+  "sunka": {
+   "label": "Šunka (100 g)",
+   "unit": "Kč/100 g"
+  },
+  "mleko": {
+   "label": "Trvanlivé mléko 1 l",
+   "unit": "Kč/l"
+  },
+  "salko": {
+   "label": "Tatra Salko 397 g",
+   "unit": "Kč/ks"
+  },
+  "kachna": {
+   "label": "Kachna",
+   "unit": "Kč/kg"
+  },
+  "okurky": {
+   "label": "Okurky Znojmia (sklenice)",
+   "unit": "Kč/ks"
+  },
+  "hellmanns": {
+   "label": "Hellmann's majonéza / tatarka",
+   "unit": "Kč/l"
+  },
+  "tp": {
+   "label": "Toaletní papír",
+   "unit": "Kč/roli"
+  },
+  "prosecco": {
+   "label": "Mionetto Prosecco 0,75 l",
+   "unit": "Kč/láhev"
+  },
+  "muller": {
+   "label": "Müllermilch (kelímek)",
+   "unit": "Kč/ks"
+  }
+ },
+ "items": [
+  {
+   "s": "Albert",
+   "n": "Kuře bez drobů",
+   "per": "1 kg",
+   "p": 49.9,
+   "k": "kure",
+   "c": 49.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Vepřová krkovice bez kosti v celku",
+   "per": "1 kg",
+   "p": 74.9,
+   "k": "krkovice",
+   "c": 74.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "České máslo Česká chuť 82 %",
+   "per": "250 g",
+   "p": 26.9,
+   "k": "maslo",
+   "c": 26.9,
+   "loy": "aplikace Můj Albert",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Banány",
+   "per": "1 kg",
+   "p": 19.9,
+   "k": "banany",
+   "c": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Cukr moučka",
+   "per": "1 kg",
+   "p": 15.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Tatra Salko tradiční",
+   "per": "397 g",
+   "p": 29.9,
+   "k": "salko",
+   "c": 29.9,
+   "loy": "aplikace Můj Albert",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Bohemia Chips",
+   "per": "130 g",
+   "p": 29.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Velkopopovický Kozel 10",
+   "per": "0,5 l",
+   "p": 12.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Kinder Surprise",
+   "per": "20 g",
+   "p": 15.9,
+   "k": "kinder",
+   "c": 15.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Schogetten",
+   "per": "100 g",
+   "p": 26.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Bohemia Sekt",
+   "per": "0,75 l",
+   "p": 99.9,
+   "k": "sekt",
+   "c": 99.9,
+   "loy": "aplikace Můj Albert",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Mionetto Prosecco DOC Treviso Brut",
+   "per": "0,75 l",
+   "p": 169,
+   "k": "prosecco",
+   "c": 169,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Losos filet s kůží",
+   "per": "100 g",
+   "p": 28.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Sedlčanský hermelín",
+   "per": "100 g",
+   "p": 28.9,
+   "k": "hermelin",
+   "c": 28.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Coca-Cola",
+   "per": "1,5 l",
+   "p": 29.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Pomeranče",
+   "per": "1 kg",
+   "p": 22.9,
+   "k": "pomerance",
+   "c": 22.9,
+   "loy": "aplikace Můj Albert",
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Albert",
+   "n": "Kuřecí steak mletý",
+   "per": "500 g",
+   "p": 54.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Trvanlivé mléko 3,5 % Albert",
+   "per": "1 l",
+   "p": 11.9,
+   "k": "mleko",
+   "c": 11.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Kešu pražené solené",
+   "per": "500 g",
+   "p": 119.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Kuchyňské utěrky Velvet",
+   "per": "2 role",
+   "p": 59.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Albert",
+   "n": "Zubní pasta Elmex",
+   "per": "2×75 ml",
+   "p": 99.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Vepřová plec bez kosti",
+   "per": "1 kg",
+   "p": 59.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Mandarinky",
+   "per": "1 kg",
+   "p": 19.9,
+   "k": "mandarinky",
+   "c": 19.9,
+   "loy": "BILLA Klub",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Banány",
+   "per": "1 kg",
+   "p": 21.9,
+   "k": "banany",
+   "c": 21.9,
+   "loy": "BILLA Klub",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Lindor pralinky",
+   "per": "200 g",
+   "p": 119.9,
+   "loy": "BILLA Klub",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Dušená šunka Le&Co",
+   "per": "100 g",
+   "p": 19.9,
+   "k": "sunka",
+   "c": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Kofola (1+1, cena za kus)",
+   "per": "2 l",
+   "p": 19.95,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Kinder Surprise",
+   "per": "20 g",
+   "p": 14.9,
+   "k": "kinder",
+   "c": 14.9,
+   "loy": "BILLA Klub",
+   "f": "2026-12-02",
+   "t": "2026-12-05"
+  },
+  {
+   "s": "Billa",
+   "n": "Chlazená kachna",
+   "per": "1 kg",
+   "p": 79.9,
+   "k": "kachna",
+   "c": 79.9,
+   "f": "2026-12-03",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Billa",
+   "n": "Kysané zelí",
+   "per": "500 g",
+   "p": 16.9,
+   "f": "2026-12-03",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Billa",
+   "n": "Avokádo",
+   "per": "1 ks",
+   "p": 32.9,
+   "f": "2026-12-03",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Billa",
+   "n": "Eidam Clever 45 %",
+   "per": "100 g",
+   "p": 14.9,
+   "f": "2026-12-03",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Billa",
+   "n": "Anglická slanina",
+   "per": "100 g",
+   "p": 19.9,
+   "f": "2026-12-03",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Billa",
+   "n": "Bohemia Sekt Demi Sec / Brut",
+   "per": "0,75 l",
+   "p": 99.9,
+   "k": "sekt",
+   "c": 99.9,
+   "f": "2026-12-03",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Billa",
+   "n": "Máslo Tatra",
+   "per": "250 g",
+   "p": 29.9,
+   "k": "maslo",
+   "c": 29.9,
+   "loy": "kartička BILLA",
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Vejce z podestýlky M Srdce domova (10 ks)",
+   "per": "10 ks",
+   "p": 29.9,
+   "k": "vejce",
+   "c": 2.99,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Smetana ke šlehání Kunín 31 %",
+   "per": "200 g",
+   "p": 19.9,
+   "k": "smetana",
+   "c": 19.9,
+   "loy": "kartička BILLA",
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Rajčata cherry oválná",
+   "per": "500 g",
+   "p": 39.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Sedlčanský hermelín Originál",
+   "per": "100 g",
+   "p": 28.9,
+   "k": "hermelin",
+   "c": 28.9,
+   "loy": "BILLA Klub",
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Billa",
+   "n": "Francouzská bageta světlá",
+   "per": "115 g",
+   "p": 6.9,
+   "loy": "BILLA Klub",
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Mandarinky",
+   "per": "1 kg",
+   "p": 24.9,
+   "k": "mandarinky",
+   "c": 24.9,
+   "f": "2026-12-02",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Vepřová kýta bez kosti",
+   "per": "1 kg",
+   "p": 54.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Kachna s droby",
+   "per": "1 kg",
+   "p": 79.9,
+   "k": "kachna",
+   "c": 79.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Máslo K-Classic (bez karty 29,90)",
+   "per": "250 g",
+   "p": 22.9,
+   "k": "maslo",
+   "c": 22.9,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-02",
+   "t": "2026-12-03"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Slunečnicový olej",
+   "per": "1 l",
+   "p": 24.9,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Mletá káva Jihlavanka Standard",
+   "per": "1 kg",
+   "p": 179.9,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Hellmann's tatarská omáčka / majonéza",
+   "per": "625 ml",
+   "p": 59.9,
+   "k": "hellmanns",
+   "c": 95.84,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Šunka nejvyšší jakosti Prantl",
+   "per": "100 g",
+   "p": 19.9,
+   "k": "sunka",
+   "c": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Horalky Sedita",
+   "per": "50 g",
+   "p": 9.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Vejce z podestýlky M (20 ks)",
+   "per": "20 ks",
+   "p": 59.9,
+   "k": "vejce",
+   "c": 3,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Jablka",
+   "per": "2 kg",
+   "p": 34.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Kaki",
+   "per": "1 ks",
+   "p": 8.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Žlutá cibule",
+   "per": "1 kg",
+   "p": 11.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Krůtí křídla",
+   "per": "1 kg",
+   "p": 89.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Vepřová krkovice s kostí",
+   "per": "1 kg",
+   "p": 79.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Polotučné trvanlivé mléko Kunín",
+   "per": "1 l",
+   "p": 9.9,
+   "k": "mleko",
+   "c": 9.9,
+   "note": "při koupi 12+ ks",
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Müllermilch",
+   "per": "250–400 ml",
+   "p": 15.9,
+   "k": "muller",
+   "c": 15.9,
+   "note": "při koupi 2 ks",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Rohlík",
+   "per": "43 g",
+   "p": 1.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Borůvky",
+   "per": "125 g",
+   "p": 39.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Paprika mix",
+   "per": "500 g",
+   "p": 39.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Kuřecí medailonky z prsního řízku",
+   "per": "1 kg",
+   "p": 149.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Rodinný chléb",
+   "per": "1 kg",
+   "p": 49.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Smetanový jogurt",
+   "per": "150 g",
+   "p": 8.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Mletá káva Eduscho Family",
+   "per": "2×250 g",
+   "p": 129.9,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Toaletní papír Linteo Satin (24 rolí)",
+   "per": "24 rolí",
+   "p": 99.9,
+   "k": "tp",
+   "c": 4.16,
+   "f": "2026-12-05",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Božkov Tradiční",
+   "per": "0,5 l",
+   "p": 99.9,
+   "loy": "Kaufland Card XTRA",
+   "f": "2026-12-05",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Ledový čaj Nestea (−63 %)",
+   "per": "0,5 l",
+   "p": 10.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Tuhé mýdlo Protex (−57 %)",
+   "per": "90 g",
+   "p": 14.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Olivový olej Costa d'Oro Extra Virgin (−51 %)",
+   "per": "500 ml",
+   "p": 229.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Rostlinný tuk na pečení Stella (−50 %)",
+   "per": "250 g",
+   "p": 17.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Zubní pasta Colgate (−50 %)",
+   "per": "75 ml",
+   "p": 49.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Rýže Lagris (−50 %)",
+   "per": "400 g",
+   "p": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Kaufland",
+   "n": "Ananas Sweet (−50 %)",
+   "per": "1 ks",
+   "p": 34.9,
+   "f": "2026-12-02",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Mandarinky",
+   "per": "1 kg",
+   "p": 19.9,
+   "k": "mandarinky",
+   "c": 19.9,
+   "loy": "Lidl Plus",
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Cukr krystal Belbake",
+   "per": "1 kg",
+   "p": 9.9,
+   "loy": "Lidl Plus",
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Vejce z podestýlky M (30 ks)",
+   "per": "30 ks",
+   "p": 74.9,
+   "k": "vejce",
+   "c": 2.5,
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Kuře Duo",
+   "per": "1 kg",
+   "p": 49.9,
+   "k": "kure",
+   "c": 49.9,
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Banány",
+   "per": "1 kg",
+   "p": 17.9,
+   "k": "banany",
+   "c": 17.9,
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Šunka od kosti Pikok Pure",
+   "per": "100 g",
+   "p": 19.9,
+   "k": "sunka",
+   "c": 19.9,
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Vánoční hvězda",
+   "per": "1 ks",
+   "p": 49.9,
+   "f": "2026-12-03",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Lidl",
+   "n": "Smetana ke šlehání Kunín 31 %",
+   "per": "200 g",
+   "p": 19.9,
+   "k": "smetana",
+   "c": 19.9,
+   "note": "jen pondělní leták",
+   "f": "2026-12-02",
+   "t": "2026-12-02"
+  },
+  {
+   "s": "Lidl",
+   "n": "Mascarpone Milbona",
+   "per": "250 g",
+   "p": 29.9,
+   "note": "jen pondělní leták",
+   "f": "2026-12-02",
+   "t": "2026-12-02"
+  },
+  {
+   "s": "Lidl",
+   "n": "Tatra Salko",
+   "per": "397 g",
+   "p": 34.9,
+   "k": "salko",
+   "c": 34.9,
+   "note": "jen pondělní leták",
+   "f": "2026-12-02",
+   "t": "2026-12-02"
+  },
+  {
+   "s": "Lidl",
+   "n": "Likér Alliance Original",
+   "per": "1 l",
+   "p": 219.9,
+   "note": "jen pondělní leták",
+   "f": "2026-12-02",
+   "t": "2026-12-02"
+  },
+  {
+   "s": "Lidl",
+   "n": "Mleté maso mix",
+   "per": "700 g",
+   "p": 89.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Bílé bezsemenné hrozny",
+   "per": "500 g",
+   "p": 49.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Červená řepa vařená",
+   "per": "500 g",
+   "p": 14.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Smetanito Giga",
+   "per": "200 g",
+   "p": 39.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Vídeňské párky Pikok Pure",
+   "per": "200 g",
+   "p": 36.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Instantní káva Jacobs Velvet Crema",
+   "per": "300 g",
+   "p": 189.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Lidl",
+   "n": "Brambůrky Snack Day",
+   "per": "150 g",
+   "p": 19.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Máslo Boni",
+   "per": "250 g",
+   "p": 19.9,
+   "k": "maslo",
+   "c": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Chlazené kuře",
+   "per": "1 kg",
+   "p": 49.9,
+   "k": "kure",
+   "c": 49.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Banány",
+   "per": "1 kg",
+   "p": 21.9,
+   "k": "banany",
+   "c": 21.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Mandarinky",
+   "per": "1 kg",
+   "p": 24.9,
+   "k": "mandarinky",
+   "c": 24.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Hrozny růžové bezsemenné",
+   "per": "500 g",
+   "p": 49.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Nescafé Classic / Crema instantní (−50 %)",
+   "per": "200 g",
+   "p": 119.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Okurky Znojmia",
+   "per": "520–660 g",
+   "p": 27.9,
+   "k": "okurky",
+   "c": 27.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Smetana ke šlehání Olma 33 %",
+   "per": "200 g",
+   "p": 19.9,
+   "k": "smetana",
+   "c": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Müllermilch (−50 %)",
+   "per": "400 g",
+   "p": 15.9,
+   "k": "muller",
+   "c": 15.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Perník Mikulášská nadílka",
+   "per": "60 g",
+   "p": 3.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Bonbony JoJo Medvídci (−63 %)",
+   "per": "80 g",
+   "p": 10.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Lindt čokoládový medvídek",
+   "per": "100 g",
+   "p": 59.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Valašská kyška (−58 %)",
+   "per": "400 g",
+   "p": 9.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Pivo Krušovice 10 světlé, plech (−54 %)",
+   "per": "0,5 l",
+   "p": 9.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Kakao Marila (−50 %)",
+   "per": "100 g",
+   "p": 29.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Kiwi",
+   "per": "1 ks",
+   "p": 4.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Pomeranče",
+   "per": "2 kg",
+   "p": 49.9,
+   "k": "pomerance",
+   "c": 24.95,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Camembert Milkeria",
+   "per": "120 g",
+   "p": 21.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Tvaroháček",
+   "per": "90 g",
+   "p": 9.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Hovězí kostky na guláš",
+   "per": "600 g",
+   "p": 169.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Mionetto Prosecco Frizzante (1+1, cena za kus)",
+   "per": "0,75 l",
+   "p": 109.95,
+   "k": "prosecco",
+   "c": 109.95,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Penny",
+   "n": "Květový med Medokom",
+   "per": "900 g",
+   "p": 89.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Lipánek Maxi",
+   "per": "130 g",
+   "p": 15.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Lyonský salám Řezníkův talíř",
+   "per": "100 g",
+   "p": 9.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Kaki Persimon",
+   "per": "1 kg",
+   "p": 9.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Hrušky Lucas",
+   "per": "1 kg",
+   "p": 29.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Lahůdková rajčata",
+   "per": "500 g",
+   "p": 29.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Vepřová krkovice bez kosti",
+   "per": "400 g",
+   "p": 64.9,
+   "k": "krkovice",
+   "c": 162.25,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Jihočeský eidam Madeta",
+   "per": "100 g",
+   "p": 21.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Toaletní papír Wippy (10 rolí)",
+   "per": "10 rolí",
+   "p": 69.9,
+   "k": "tp",
+   "c": 6.99,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Penny",
+   "n": "Ovocný nápoj Caprio",
+   "per": "2 l",
+   "p": 27.9,
+   "f": "2026-12-07",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Vepřová krkovice bez kosti",
+   "per": "1 kg",
+   "p": 74.9,
+   "k": "krkovice",
+   "c": 74.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Banány",
+   "per": "1 kg",
+   "p": 19.9,
+   "k": "banany",
+   "c": 19.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Bohemia Sekt",
+   "per": "0,75 l",
+   "p": 99.9,
+   "k": "sekt",
+   "c": 99.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Pilsner Urquell",
+   "per": "0,5 l",
+   "p": 25.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Okurky Znojmia",
+   "per": "520 g",
+   "p": 29.9,
+   "k": "okurky",
+   "c": 29.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Kaki",
+   "per": "1 ks",
+   "p": 8.9,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Hellmann's majonéza / tatarská omáčka",
+   "per": "500 ml",
+   "p": 54.9,
+   "k": "hellmanns",
+   "c": 109.8,
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Kinder Surprise",
+   "per": "20 g",
+   "p": 14.9,
+   "k": "kinder",
+   "c": 14.9,
+   "f": "2026-12-04",
+   "t": "2026-12-04"
+  },
+  {
+   "s": "Tesco",
+   "n": "Vejce M (30 ks)",
+   "per": "30 ks",
+   "p": 69.9,
+   "k": "vejce",
+   "c": 2.33,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Tesco",
+   "n": "Mandarinky",
+   "per": "1 kg",
+   "p": 19.9,
+   "k": "mandarinky",
+   "c": 19.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Tesco",
+   "n": "Polotučné trvanlivé mléko Bohemilk",
+   "per": "1 l",
+   "p": 9.9,
+   "k": "mleko",
+   "c": 9.9,
+   "f": "2026-12-04",
+   "t": "2026-12-06"
+  },
+  {
+   "s": "Tesco",
+   "n": "Penam mikulášský perník",
+   "per": "60 g",
+   "p": 7.9,
+   "loy": "Clubcard",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Čokoládová figurka Mikuláše",
+   "per": "60 g",
+   "p": 14.9,
+   "loy": "Clubcard",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Figaro Mikuláš",
+   "per": "40 g",
+   "p": 24.9,
+   "loy": "Clubcard",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Kinder Adventní kalendář",
+   "per": "113 g",
+   "p": 149.9,
+   "loy": "Clubcard",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Lindt Adventní kalendář Medvídek",
+   "per": "170 g",
+   "p": 229.9,
+   "loy": "Clubcard",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  },
+  {
+   "s": "Tesco",
+   "n": "Milka Adventní kalendář",
+   "per": "163 g",
+   "p": 249.9,
+   "loy": "Clubcard",
+   "f": "2026-12-02",
+   "t": "2026-12-08"
+  }
+ ],
+ "fuel": [
+  {
+   "brand": "OMV",
+   "place": "Beroun, D5 výjezd Plzeň",
+   "km": 0,
+   "n95": 38.29,
+   "diesel": 42.7,
+   "note": null
+  },
+  {
+   "brand": "OMV",
+   "place": "Beroun, D5 směr Praha",
+   "km": 0.1,
+   "n95": 38.29,
+   "diesel": 42.7,
+   "note": null
+  },
+  {
+   "brand": "Orlen",
+   "place": "Beroun, Plzeňská",
+   "km": 1.1,
+   "n95": 38.9,
+   "diesel": 47.2,
+   "note": "cena 8–9 dní stará"
+  },
+  {
+   "brand": "Re FI",
+   "place": "Beroun, Na Parkáně",
+   "km": 1.2,
+   "n95": 38.81,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "OMV",
+   "place": "Beroun, Plzeňská",
+   "km": 1.2,
+   "n95": 36.9,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "Prim",
+   "place": "Králův Dvůr, Plzeňská 396",
+   "km": 1.7,
+   "n95": 35.9,
+   "diesel": 40.9,
+   "note": null
+  },
+  {
+   "brand": "EuroOil",
+   "place": "Beroun, Pražská 859",
+   "km": 3.4,
+   "n95": 36.9,
+   "diesel": 41.5,
+   "note": null
+  },
+  {
+   "brand": "MOL",
+   "place": "Králův Dvůr, D5 směr Praha",
+   "km": 4.1,
+   "n95": 38.29,
+   "diesel": 42.9,
+   "note": null
+  },
+  {
+   "brand": "AVIA",
+   "place": "Nižbor, Křivoklátská",
+   "km": 6.5,
+   "n95": 37.9,
+   "diesel": 42.7,
+   "note": null
+  },
+  {
+   "brand": "Silmet",
+   "place": "Zdice, Čs. armády",
+   "km": 7.7,
+   "n95": null,
+   "diesel": 41.5,
+   "note": null
+  },
+  {
+   "brand": "Benzinka Libečov",
+   "place": "Chýňava, Libečov",
+   "km": 7.9,
+   "n95": 38.29,
+   "diesel": 42.7,
+   "note": null
+  },
+  {
+   "brand": "Raufer",
+   "place": "Liteň, Nádražní",
+   "km": 8.8,
+   "n95": 37.5,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "EuroOil",
+   "place": "Zdice, Komenského",
+   "km": 9.2,
+   "n95": 37.9,
+   "diesel": 43.2,
+   "note": "cena 8 dní stará"
+  },
+  {
+   "brand": "MOL",
+   "place": "Karlštejn",
+   "km": 9.3,
+   "n95": 36.9,
+   "diesel": 41.5,
+   "note": null
+  },
+  {
+   "brand": "Martin Oil",
+   "place": "Lety u Dobřichovic, Pražská",
+   "km": 14.3,
+   "n95": 36.9,
+   "diesel": 40.5,
+   "note": null
+  },
+  {
+   "brand": "Maja Oil",
+   "place": "Žebrák, Pražská",
+   "km": 14.4,
+   "n95": 37.9,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "EuroOil",
+   "place": "Hostomice pod Brdy",
+   "km": 14.8,
+   "n95": 39.9,
+   "diesel": 43.1,
+   "note": null
+  },
+  {
+   "brand": "Robin Oil",
+   "place": "Unhošť, Karlovarská",
+   "km": 15.1,
+   "n95": 36.5,
+   "diesel": 41.2,
+   "note": null
+  },
+  {
+   "brand": "Orlen",
+   "place": "Dobřichovice, Pražská",
+   "km": 15.1,
+   "n95": 39.9,
+   "diesel": 42.5,
+   "note": null
+  },
+  {
+   "brand": "Bouda",
+   "place": "Dobřichovice, Pražská",
+   "km": 15.2,
+   "n95": 38.29,
+   "diesel": 42.7,
+   "note": null
+  },
+  {
+   "brand": "Charouz",
+   "place": "Žebrák, Tovární",
+   "km": 15.4,
+   "n95": 37.9,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "Orlen",
+   "place": "Unhošť, Pražská 1544",
+   "km": 15.5,
+   "n95": 35.9,
+   "diesel": 40.9,
+   "note": null
+  },
+  {
+   "brand": "Šafránka",
+   "place": "Rudná, Masarykova",
+   "km": 15.8,
+   "n95": 36.89,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "AVIA",
+   "place": "Dobřichovice, Pražská 1150",
+   "km": 15.9,
+   "n95": 37.9,
+   "diesel": 41.9,
+   "note": null
+  },
+  {
+   "brand": "Autostyl",
+   "place": "Křivoklát",
+   "km": 16,
+   "n95": 40.9,
+   "diesel": 45.9,
+   "note": null
+  },
+  {
+   "brand": "Prim",
+   "place": "Chrášťany",
+   "km": 16.6,
+   "n95": 36.9,
+   "diesel": 42.9,
+   "note": null
+  }
+ ],
+ "fuelNote": "Ceny hlásí řidiči na mbenzin.cz, u většiny stanic chybí datum aktualizace.",
+ "eshop": [],
+ "eshopNote": "Zatím žádné ověřené nabídky. Doplní ranní běh.",
+ "sources": [
+  {
+   "title": "kupi.cz – letákové akce týdne",
+   "url": "https://www.kupi.cz/magazin/clanek/50591-letakove-akce-tydne-od-2-12-2026"
+  },
+  {
+   "title": "arecenze.cz – Kaufland",
+   "url": "https://arecenze.cz/clanky/novy-kaufland-letak-od-2-prosince-2026-nestea-o-63-levnejsi-olivovy-olej-za-22990-kc-mandarinky-za-2490-kc"
+  },
+  {
+   "title": "arecenze.cz – Penny",
+   "url": "https://arecenze.cz/clanky/penny-letak-od-2-prosince-2026-pred-mikulasem-bonbony-jojo-za-1090-kc-kakao-marila-a-nescafe-o-50-levneji"
+  },
+  {
+   "title": "mbenzin.cz – Beroun",
+   "url": "https://www.mbenzin.cz/Ceny-benzinu-a-nafty/Beroun"
+  }
+ ]
+}

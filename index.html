@@ -67,12 +67,12 @@
 <body>
 <div class="wrap">
   <h1>Slevy – Hudlice a okolí</h1>
-  <p class="sub">Stav z 2. 12. 2026, ráno · letáky řetězců, ceny paliv v okolí Berouna</p>
+  <p class="sub" id="upd">Načítám data…</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="food" aria-selected="true">Potraviny</button>
     <button class="tab" role="tab" data-tab="fuel" aria-selected="false">Palivo</button>
-    <button class="tab" role="tab" data-tab="tools" aria-selected="false">Nářadí a elektro</button>
+    <button class="tab" role="tab" data-tab="tools" aria-selected="false">E-shopy</button>
   </div>
 
   <section id="food">
@@ -106,372 +106,186 @@
   </section>
 
   <section id="tools" hidden>
-    <div class="card">
-      <h3>Nářadí a elektro</h3>
-      <p style="margin:0 0 8px">Pro tento týden jsem nenašel žádné konkrétní nabídky s cenami, které bych sem mohl dát. Black Friday na Alze a CZC skončil 30. 11., stavebnicím (Hornbach, OBI, Bauhaus) se nepodařilo dohledat aktuální leták s cenami.</p>
-      <p style="margin:0">Sem budu doplňovat konkrétní položky, jakmile mi řekneš, co zrovna hledáš (např. jistič, kabel CYKY, aku vrtačka, měřák).</p>
-      <div class="linkrow">
-        <a href="https://www.hlidacshopu.cz" target="_blank" rel="noopener">Hlídač shopů – skutečná historie cen</a>
-        <a href="https://www.heureka.cz" target="_blank" rel="noopener">Heureka – srovnání cen e-shopů</a>
-      </div>
-    </div>
+    <div class="row"><input type="search" id="q2" placeholder="Hledat v e-shopech (vrtačka, jistič, SSD…)"></div>
+    <div id="eshopbox"></div>
   </section>
 
-  <p class="foot">
-    Zdroje: potraviny <a href="https://www.kupi.cz/magazin/clanek/50591-letakove-akce-tydne-od-2-12-2026" target="_blank" rel="noopener">kupi.cz</a>,
-    <a href="https://arecenze.cz/clanky/novy-kaufland-letak-od-2-prosince-2026-nestea-o-63-levnejsi-olivovy-olej-za-22990-kc-mandarinky-za-2490-kc" target="_blank" rel="noopener">Kaufland</a> a
-    <a href="https://arecenze.cz/clanky/penny-letak-od-2-prosince-2026-pred-mikulasem-bonbony-jojo-za-1090-kc-kakao-marila-a-nescafe-o-50-levneji" target="_blank" rel="noopener">Penny</a> na arecenze.cz;
-    palivo <a href="https://www.mbenzin.cz/Ceny-benzinu-a-nafty/Beroun" target="_blank" rel="noopener">mbenzin.cz</a>.
-    Akce platí do vyprodání zásob. U položek, kde zdroj uvádí jen týdenní platnost, je vyznačeno 2.–8. 12.
-  </p>
+  <p class="foot" id="foot"></p>
 </div>
 
 <script>
 (function(){
-  var STORES = ["Albert","Billa","Kaufland","Lidl","Penny","Tesco"];
-  var LOY = {
-    app:"aplikace Můj Albert", billaK:"BILLA Klub", billaC:"kartička BILLA",
-    xtra:"Kaufland Card XTRA", plus:"Lidl Plus", club:"Clubcard"
-  };
-  var KEYS = {
-    kure:["Kuře","Kč/kg"], krkovice:["Vepřová krkovice bez kosti","Kč/kg"],
-    maslo:["Máslo 250 g","Kč/250 g"], banany:["Banány","Kč/kg"], mandarinky:["Mandarinky","Kč/kg"],
-    pomerance:["Pomeranče","Kč/kg"], vejce:["Vejce (M, z podestýlky)","Kč/ks"], kinder:["Kinder Surprise 20 g","Kč/ks"],
-    sekt:["Bohemia Sekt 0,75 l","Kč/láhev"], hermelin:["Sedlčanský hermelín 100 g","Kč/100 g"],
-    smetana:["Smetana ke šlehání 200 g","Kč/ks"], sunka:["Šunka (100 g)","Kč/100 g"], mleko:["Trvanlivé mléko 1 l","Kč/l"],
-    salko:["Tatra Salko 397 g","Kč/ks"], kachna:["Kachna","Kč/kg"], okurky:["Okurky Znojmia (sklenice)","Kč/ks"],
-    hellmanns:["Hellmann's majonéza / tatarka","Kč/l"], tp:["Toaletní papír","Kč/roli"],
-    prosecco:["Mionetto Prosecco 0,75 l","Kč/láhev"], muller:["Müllermilch (kelímek)","Kč/ks"]
-  };
-  var ITEMS = [];
-  function I(s,n,per,p,o){ o=o||{}; ITEMS.push({s:s,n:n,per:per,p:p,k:o.k||null,c:(o.c!=null?o.c:p),loy:o.loy||null,note:o.note||null,f:o.f||2,t:o.t||8}); }
-
-  // Albert
-  I("Albert","Kuře bez drobů","1 kg",49.90,{k:"kure"});
-  I("Albert","Vepřová krkovice bez kosti v celku","1 kg",74.90,{k:"krkovice"});
-  I("Albert","České máslo Česká chuť 82 %","250 g",26.90,{k:"maslo",loy:"app"});
-  I("Albert","Banány","1 kg",19.90,{k:"banany"});
-  I("Albert","Cukr moučka","1 kg",15.90);
-  I("Albert","Tatra Salko tradiční","397 g",29.90,{k:"salko",loy:"app"});
-  I("Albert","Bohemia Chips","130 g",29.90);
-  I("Albert","Velkopopovický Kozel 10","0,5 l",12.90);
-  I("Albert","Kinder Surprise","20 g",15.90,{k:"kinder"});
-  I("Albert","Schogetten","100 g",26.90);
-  I("Albert","Bohemia Sekt","0,75 l",99.90,{k:"sekt",loy:"app"});
-  I("Albert","Mionetto Prosecco DOC Treviso Brut","0,75 l",169,{k:"prosecco"});
-  I("Albert","Losos filet s kůží","100 g",28.90);
-  I("Albert","Sedlčanský hermelín","100 g",28.90,{k:"hermelin"});
-  I("Albert","Coca-Cola","1,5 l",29.90);
-  I("Albert","Pomeranče","1 kg",22.90,{k:"pomerance",loy:"app",f:4,t:6});
-  I("Albert","Kuřecí steak mletý","500 g",54.90);
-  I("Albert","Trvanlivé mléko 3,5 % Albert","1 l",11.90,{k:"mleko"});
-  I("Albert","Kešu pražené solené","500 g",119.90);
-  I("Albert","Kuchyňské utěrky Velvet","2 role",59.90);
-  I("Albert","Zubní pasta Elmex","2×75 ml",99.90);
-
-  // Billa
-  I("Billa","Vepřová plec bez kosti","1 kg",59.90);
-  I("Billa","Mandarinky","1 kg",19.90,{k:"mandarinky",loy:"billaK"});
-  I("Billa","Banány","1 kg",21.90,{k:"banany",loy:"billaK"});
-  I("Billa","Lindor pralinky","200 g",119.90,{loy:"billaK"});
-  I("Billa","Dušená šunka Le&Co","100 g",19.90,{k:"sunka"});
-  I("Billa","Kofola (1+1, cena za kus)","2 l",19.95);
-  I("Billa","Kinder Surprise","20 g",14.90,{k:"kinder",loy:"billaK",f:2,t:5});
-  I("Billa","Chlazená kachna","1 kg",79.90,{k:"kachna",f:3,t:6});
-  I("Billa","Kysané zelí","500 g",16.90,{f:3,t:6});
-  I("Billa","Avokádo","1 ks",32.90,{f:3,t:6});
-  I("Billa","Eidam Clever 45 %","100 g",14.90,{f:3,t:6});
-  I("Billa","Anglická slanina","100 g",19.90,{f:3,t:6});
-  I("Billa","Bohemia Sekt Demi Sec / Brut","0,75 l",99.90,{k:"sekt",f:3,t:6});
-  I("Billa","Máslo Tatra","250 g",29.90,{k:"maslo",loy:"billaC",f:7,t:8});
-  I("Billa","Vejce z podestýlky M Srdce domova (10 ks)","10 ks",29.90,{k:"vejce",c:2.99,f:7,t:8});
-  I("Billa","Smetana ke šlehání Kunín 31 %","200 g",19.90,{k:"smetana",loy:"billaC",f:7,t:8});
-  I("Billa","Rajčata cherry oválná","500 g",39.90,{f:7,t:8});
-  I("Billa","Sedlčanský hermelín Originál","100 g",28.90,{k:"hermelin",loy:"billaK",f:7,t:8});
-  I("Billa","Francouzská bageta světlá","115 g",6.90,{loy:"billaK",f:7,t:8});
-
-  // Kaufland
-  I("Kaufland","Mandarinky","1 kg",24.90,{k:"mandarinky",f:2,t:6});
-  I("Kaufland","Vepřová kýta bez kosti","1 kg",54.90);
-  I("Kaufland","Kachna s droby","1 kg",79.90,{k:"kachna"});
-  I("Kaufland","Máslo K-Classic (bez karty 29,90)","250 g",22.90,{k:"maslo",loy:"xtra",f:2,t:3});
-  I("Kaufland","Slunečnicový olej","1 l",24.90,{loy:"xtra"});
-  I("Kaufland","Mletá káva Jihlavanka Standard","1 kg",179.90,{loy:"xtra"});
-  I("Kaufland","Hellmann's tatarská omáčka / majonéza","625 ml",59.90,{k:"hellmanns",c:95.84,loy:"xtra"});
-  I("Kaufland","Šunka nejvyšší jakosti Prantl","100 g",19.90,{k:"sunka"});
-  I("Kaufland","Horalky Sedita","50 g",9.90);
-  I("Kaufland","Vejce z podestýlky M (20 ks)","20 ks",59.90,{k:"vejce",c:3.00,loy:"xtra",f:4,t:6});
-  I("Kaufland","Jablka","2 kg",34.90,{f:4,t:6});
-  I("Kaufland","Kaki","1 ks",8.90,{f:4,t:6});
-  I("Kaufland","Žlutá cibule","1 kg",11.90,{f:4,t:6});
-  I("Kaufland","Krůtí křídla","1 kg",89.90,{f:4,t:6});
-  I("Kaufland","Vepřová krkovice s kostí","1 kg",79.90,{f:4,t:6});
-  I("Kaufland","Polotučné trvanlivé mléko Kunín","1 l",9.90,{k:"mleko",note:"při koupi 12+ ks",f:4,t:6});
-  I("Kaufland","Müllermilch","250–400 ml",15.90,{k:"muller",note:"při koupi 2 ks"});
-  I("Kaufland","Rohlík","43 g",1.90,{f:7,t:8});
-  I("Kaufland","Borůvky","125 g",39.90,{f:7,t:8});
-  I("Kaufland","Paprika mix","500 g",39.90,{f:7,t:8});
-  I("Kaufland","Kuřecí medailonky z prsního řízku","1 kg",149.90,{f:7,t:8});
-  I("Kaufland","Rodinný chléb","1 kg",49.90,{f:7,t:8});
-  I("Kaufland","Smetanový jogurt","150 g",8.90,{f:7,t:8});
-  I("Kaufland","Mletá káva Eduscho Family","2×250 g",129.90,{loy:"xtra",f:7,t:8});
-  I("Kaufland","Toaletní papír Linteo Satin (24 rolí)","24 rolí",99.90,{k:"tp",c:4.16,f:5,t:6});
-  I("Kaufland","Božkov Tradiční","0,5 l",99.90,{loy:"xtra",f:5,t:6});
-  I("Kaufland","Ledový čaj Nestea (−63 %)","0,5 l",10.90);
-  I("Kaufland","Tuhé mýdlo Protex (−57 %)","90 g",14.90);
-  I("Kaufland","Olivový olej Costa d'Oro Extra Virgin (−51 %)","500 ml",229.90);
-  I("Kaufland","Rostlinný tuk na pečení Stella (−50 %)","250 g",17.90);
-  I("Kaufland","Zubní pasta Colgate (−50 %)","75 ml",49.90);
-  I("Kaufland","Rýže Lagris (−50 %)","400 g",19.90);
-  I("Kaufland","Ananas Sweet (−50 %)","1 ks",34.90,{f:2,t:6});
-
-  // Lidl
-  I("Lidl","Mandarinky","1 kg",19.90,{k:"mandarinky",loy:"plus",f:3,t:8});
-  I("Lidl","Cukr krystal Belbake","1 kg",9.90,{loy:"plus",f:3,t:8});
-  I("Lidl","Vejce z podestýlky M (30 ks)","30 ks",74.90,{k:"vejce",c:2.50,f:3,t:8});
-  I("Lidl","Kuře Duo","1 kg",49.90,{k:"kure",f:3,t:8});
-  I("Lidl","Banány","1 kg",17.90,{k:"banany",f:3,t:8});
-  I("Lidl","Šunka od kosti Pikok Pure","100 g",19.90,{k:"sunka",f:3,t:8});
-  I("Lidl","Vánoční hvězda","1 ks",49.90,{f:3,t:8});
-  I("Lidl","Smetana ke šlehání Kunín 31 %","200 g",19.90,{k:"smetana",note:"jen pondělní leták",f:2,t:2});
-  I("Lidl","Mascarpone Milbona","250 g",29.90,{note:"jen pondělní leták",f:2,t:2});
-  I("Lidl","Tatra Salko","397 g",34.90,{k:"salko",note:"jen pondělní leták",f:2,t:2});
-  I("Lidl","Likér Alliance Original","1 l",219.90,{note:"jen pondělní leták",f:2,t:2});
-  I("Lidl","Mleté maso mix","700 g",89.90,{f:4,t:6});
-  I("Lidl","Bílé bezsemenné hrozny","500 g",49.90,{f:4,t:6});
-  I("Lidl","Červená řepa vařená","500 g",14.90,{f:4,t:6});
-  I("Lidl","Smetanito Giga","200 g",39.90,{f:4,t:6});
-  I("Lidl","Vídeňské párky Pikok Pure","200 g",36.90,{f:4,t:6});
-  I("Lidl","Instantní káva Jacobs Velvet Crema","300 g",189.90,{f:4,t:6});
-  I("Lidl","Brambůrky Snack Day","150 g",19.90,{f:4,t:6});
-
-  // Penny
-  I("Penny","Máslo Boni","250 g",19.90,{k:"maslo"});
-  I("Penny","Chlazené kuře","1 kg",49.90,{k:"kure"});
-  I("Penny","Banány","1 kg",21.90,{k:"banany"});
-  I("Penny","Mandarinky","1 kg",24.90,{k:"mandarinky"});
-  I("Penny","Hrozny růžové bezsemenné","500 g",49.90);
-  I("Penny","Nescafé Classic / Crema instantní (−50 %)","200 g",119.90);
-  I("Penny","Okurky Znojmia","520–660 g",27.90,{k:"okurky"});
-  I("Penny","Smetana ke šlehání Olma 33 %","200 g",19.90,{k:"smetana"});
-  I("Penny","Müllermilch (−50 %)","400 g",15.90,{k:"muller"});
-  I("Penny","Perník Mikulášská nadílka","60 g",3.90);
-  I("Penny","Bonbony JoJo Medvídci (−63 %)","80 g",10.90);
-  I("Penny","Lindt čokoládový medvídek","100 g",59.90);
-  I("Penny","Valašská kyška (−58 %)","400 g",9.90);
-  I("Penny","Pivo Krušovice 10 světlé, plech (−54 %)","0,5 l",9.90);
-  I("Penny","Kakao Marila (−50 %)","100 g",29.90);
-  I("Penny","Kiwi","1 ks",4.90,{f:4,t:6});
-  I("Penny","Pomeranče","2 kg",49.90,{k:"pomerance",c:24.95,f:4,t:6});
-  I("Penny","Camembert Milkeria","120 g",21.90,{f:4,t:6});
-  I("Penny","Tvaroháček","90 g",9.90,{f:4,t:6});
-  I("Penny","Hovězí kostky na guláš","600 g",169.90,{f:4,t:6});
-  I("Penny","Mionetto Prosecco Frizzante (1+1, cena za kus)","0,75 l",109.95,{k:"prosecco",f:4,t:6});
-  I("Penny","Květový med Medokom","900 g",89.90,{f:7,t:8});
-  I("Penny","Lipánek Maxi","130 g",15.90,{f:7,t:8});
-  I("Penny","Lyonský salám Řezníkův talíř","100 g",9.90,{f:7,t:8});
-  I("Penny","Kaki Persimon","1 kg",9.90,{f:7,t:8});
-  I("Penny","Hrušky Lucas","1 kg",29.90,{f:7,t:8});
-  I("Penny","Lahůdková rajčata","500 g",29.90,{f:7,t:8});
-  I("Penny","Vepřová krkovice bez kosti","400 g",64.90,{k:"krkovice",c:162.25,f:7,t:8});
-  I("Penny","Jihočeský eidam Madeta","100 g",21.90,{f:7,t:8});
-  I("Penny","Toaletní papír Wippy (10 rolí)","10 rolí",69.90,{k:"tp",c:6.99,f:7,t:8});
-  I("Penny","Ovocný nápoj Caprio","2 l",27.90,{f:7,t:8});
-
-  // Tesco
-  I("Tesco","Vepřová krkovice bez kosti","1 kg",74.90,{k:"krkovice"});
-  I("Tesco","Banány","1 kg",19.90,{k:"banany"});
-  I("Tesco","Bohemia Sekt","0,75 l",99.90,{k:"sekt"});
-  I("Tesco","Pilsner Urquell","0,5 l",25.90);
-  I("Tesco","Okurky Znojmia","520 g",29.90,{k:"okurky"});
-  I("Tesco","Kaki","1 ks",8.90);
-  I("Tesco","Hellmann's majonéza / tatarská omáčka","500 ml",54.90,{k:"hellmanns",c:109.80});
-  I("Tesco","Kinder Surprise","20 g",14.90,{k:"kinder",f:4,t:4});
-  I("Tesco","Vejce M (30 ks)","30 ks",69.90,{k:"vejce",c:2.33,f:4,t:6});
-  I("Tesco","Mandarinky","1 kg",19.90,{k:"mandarinky",f:4,t:6});
-  I("Tesco","Polotučné trvanlivé mléko Bohemilk","1 l",9.90,{k:"mleko",f:4,t:6});
-  I("Tesco","Penam mikulášský perník","60 g",7.90,{loy:"club"});
-  I("Tesco","Čokoládová figurka Mikuláše","60 g",14.90,{loy:"club"});
-  I("Tesco","Figaro Mikuláš","40 g",24.90,{loy:"club"});
-  I("Tesco","Kinder Adventní kalendář","113 g",149.90,{loy:"club"});
-  I("Tesco","Lindt Adventní kalendář Medvídek","170 g",229.90,{loy:"club"});
-  I("Tesco","Milka Adventní kalendář","163 g",249.90,{loy:"club"});
-
-  var FUEL = [
-    ["OMV","Beroun, D5 výjezd Plzeň",0,38.29,42.70],
-    ["OMV","Beroun, D5 směr Praha",0.1,38.29,42.70],
-    ["Orlen","Beroun, Plzeňská",1.1,38.90,47.20,"cena 8–9 dní stará"],
-    ["Re FI","Beroun, Na Parkáně",1.2,38.81,41.90],
-    ["OMV","Beroun, Plzeňská",1.2,36.90,41.90],
-    ["Prim","Králův Dvůr, Plzeňská 396",1.7,35.90,40.90],
-    ["EuroOil","Beroun, Pražská 859",3.4,36.90,41.50],
-    ["MOL","Králův Dvůr, D5 směr Praha",4.1,38.29,42.90],
-    ["AVIA","Nižbor, Křivoklátská",6.5,37.90,42.70],
-    ["Silmet","Zdice, Čs. armády",7.7,null,41.50],
-    ["Benzinka Libečov","Chýňava, Libečov",7.9,38.29,42.70],
-    ["Raufer","Liteň, Nádražní",8.8,37.50,41.90],
-    ["EuroOil","Zdice, Komenského",9.2,37.90,43.20,"cena 8 dní stará"],
-    ["MOL","Karlštejn",9.3,36.90,41.50],
-    ["Martin Oil","Lety u Dobřichovic, Pražská",14.3,36.90,40.50],
-    ["Maja Oil","Žebrák, Pražská",14.4,37.90,41.90],
-    ["EuroOil","Hostomice pod Brdy",14.8,39.90,43.10],
-    ["Robin Oil","Unhošť, Karlovarská",15.1,36.50,41.20],
-    ["Orlen","Dobřichovice, Pražská",15.1,39.90,42.50],
-    ["Bouda","Dobřichovice, Pražská",15.2,38.29,42.70],
-    ["Charouz","Žebrák, Tovární",15.4,37.90,41.90],
-    ["Orlen","Unhošť, Pražská 1544",15.5,35.90,40.90],
-    ["Šafránka","Rudná, Masarykova",15.8,36.89,41.90],
-    ["AVIA","Dobřichovice, Pražská 1150",15.9,37.90,41.90],
-    ["Autostyl","Křivoklát",16.0,40.90,45.90],
-    ["Prim","Chrášťany",16.6,36.90,42.90]
-  ];
-
-  var TODAY = (function(){
-    var d=new Date();
-    if(d.getFullYear()===2026 && d.getMonth()===11) return d.getDate();
-    return 2;
-  })();
-  var state = {day: (TODAY>=2&&TODAY<=8)?TODAY:2, mode:"all", stores:{}, noloy:false, q:"", radius:10, tab:"food"};
-  STORES.forEach(function(s){state.stores[s]=true;});
-
+  var DATA=null;
+  var state={day:null,mode:"all",stores:{},noloy:false,q:"",q2:"",radius:10,tab:"food"};
   function $(id){return document.getElementById(id);}
-  function money(n){ return n.toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function when(it){ if(it.f===it.t) return "jen "+it.f+". 12."; if(it.f===2&&it.t===8) return "2.–8. 12."; return it.f+".–"+it.t+". 12."; }
-  var DN = {2:"St",3:"Čt",4:"Pá",5:"So",6:"Ne",7:"Po",8:"Út"};
-
-  function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
-
+  function money(n){return n.toLocaleString("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  var WD=["Ne","Po","Út","St","Čt","Pá","So"];
+  function pd(iso){var p=iso.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function dm(iso){var d=pd(iso);return d.getDate()+". "+(d.getMonth()+1)+".";}
+  function isoToday(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function addDays(iso,n){var d=pd(iso);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function allDays(){
+    var mn=null,mx=null;
+    DATA.items.forEach(function(i){if(!mn||i.f<mn)mn=i.f;if(!mx||i.t>mx)mx=i.t;});
+    var out=[],d=mn,guard=0;
+    while(d&&d<=mx&&guard++<14){out.push(d);d=addDays(d,1);}
+    return out;
+  }
+  function when(it,days){
+    if(it.f===it.t)return "jen "+dm(it.f);
+    if(it.f===days[0]&&it.t===days[days.length-1])return dm(it.f)+"–"+dm(it.t);
+    return dm(it.f)+"–"+dm(it.t);
+  }
+  function tagHtml(it){
+    var t="";
+    if(it.loy)t+='<span class="tag">'+esc(it.loy)+'</span>';
+    if(it.note)t+='<span class="tag">'+esc(it.note)+'</span>';
+    return t;
+  }
+  function storeList(){
+    var seen={},out=[];
+    DATA.items.forEach(function(i){if(!seen[i.s]){seen[i.s]=1;out.push(i.s);}});
+    return out;
+  }
   function filtered(){
-    var q = norm(state.q.trim());
-    return ITEMS.filter(function(it){
-      if(it.f>state.day||it.t<state.day) return false;
-      if(!state.stores[it.s]) return false;
-      if(state.noloy && it.loy) return false;
-      if(q && norm(it.n+" "+it.s+" "+(it.k?KEYS[it.k][0]:"")).indexOf(q)<0) return false;
+    var q=norm(state.q.trim());
+    return DATA.items.filter(function(it){
+      if(it.f>state.day||it.t<state.day)return false;
+      if(!state.stores[it.s])return false;
+      if(state.noloy&&it.loy)return false;
+      if(q&&norm(it.n+" "+it.s+" "+(it.k&&DATA.keys[it.k]?DATA.keys[it.k].label:"")).indexOf(q)<0)return false;
       return true;
     });
   }
-
-  function tagHtml(it){
-    var t="";
-    if(it.loy) t+='<span class="tag">'+esc(LOY[it.loy])+'</span>';
-    if(it.note) t+='<span class="tag">'+esc(it.note)+'</span>';
-    return t;
-  }
-
   function renderDays(){
-    var h="";
-    for(var d=2; d<=8; d++){
-      h+='<button class="chip" data-d="'+d+'" aria-pressed="'+(state.day===d)+'">'+DN[d]+' '+d+'. 12.'+(d===TODAY?" (dnes)":"")+'</button>';
-    }
+    var days=allDays(),t=isoToday(),h="";
+    days.forEach(function(d){
+      h+='<button class="chip" data-d="'+d+'" aria-pressed="'+(state.day===d)+'">'+WD[pd(d).getDay()]+" "+dm(d)+(d===t?" (dnes)":"")+'</button>';
+    });
     $("days").innerHTML=h;
-    var ex="";
-    if(TODAY>8 && new Date().getFullYear()===2026) ex='<div class="note">Tenhle leták už skončil (platil do 8. 12.). Nové akce přijdou s dalším týdnem.</div>';
-    $("expired").innerHTML=ex;
+    $("expired").innerHTML=(days.length&&t>days[days.length-1])?'<div class="note">Tyhle letáky už skončily (platily do '+dm(days[days.length-1])+'). Nová data přijdou po dalším ranním běhu.</div>':"";
   }
   function renderStores(){
-    $("stores").innerHTML = STORES.map(function(s){
-      return '<button class="chip" data-s="'+s+'" aria-pressed="'+state.stores[s]+'">'+s+'</button>';
-    }).join("");
+    $("stores").innerHTML=storeList().map(function(s){return '<button class="chip" data-s="'+esc(s)+'" aria-pressed="'+!!state.stores[s]+'">'+esc(s)+'</button>';}).join("");
   }
-
   function renderFood(){
-    var items = filtered();
-    var box = $("list");
-    if(!items.length){ box.innerHTML='<div class="empty">Nic tu není. Zkus jiný den, obchod nebo hledání.</div>'; return; }
+    var items=filtered(),box=$("list"),days=allDays();
+    if(!items.length){box.innerHTML='<div class="empty">Nic tu není. Zkus jiný den, obchod nebo hledání.</div>';return;}
     var h="";
     if(state.mode==="cmp"){
       var groups={};
-      items.forEach(function(it){ if(it.k){ (groups[it.k]=groups[it.k]||[]).push(it); } });
-      var keys=Object.keys(groups).sort(function(a,b){
-        var d=groups[b].length-groups[a].length; return d!==0?d:KEYS[a][0].localeCompare(KEYS[b][0],"cs");
-      });
-      if(!keys.length) h+='<div class="empty">Pro tento výběr není co porovnat. Přepni na „Všechny akce“.</div>';
+      items.forEach(function(it){if(it.k&&DATA.keys[it.k]){(groups[it.k]=groups[it.k]||[]).push(it);}});
+      var keys=Object.keys(groups).sort(function(a,b){var d=groups[b].length-groups[a].length;return d!==0?d:DATA.keys[a].label.localeCompare(DATA.keys[b].label,"cs");});
+      if(!keys.length)h+='<div class="empty">Pro tento výběr není co porovnat. Přepni na „Všechny akce“.</div>';
       keys.forEach(function(k){
-        var g=groups[k].slice().sort(function(a,b){return a.c-b.c;});
-        var best=g[0].c;
-        h+='<div class="card"><h3>'+esc(KEYS[k][0])+' <small>· '+esc(KEYS[k][1])+'</small></h3>';
+        var g=groups[k].slice().sort(function(a,b){return a.c-b.c;}),best=g[0].c;
+        h+='<div class="card"><h3>'+esc(DATA.keys[k].label)+' <small>· '+esc(DATA.keys[k].unit)+'</small></h3>';
         g.forEach(function(it,i){
-          var diff = i===0 ? '' : '+'+money(it.c-best);
-          h+='<div class="offer'+(i===0&&g.length>1?' best':'')+'">'+
-             '<span class="st">'+esc(it.s)+'</span>'+
-             '<span class="nm">'+esc(it.n)+' · '+esc(it.per)+' · '+when(it)+tagHtml(it)+'</span>'+
-             '<span class="pr">'+money(it.c)+'</span>'+
-             '<span class="df">'+(i===0&&g.length>1?'nejlevnější':diff)+'</span></div>';
+          var isBest=it.c===best&&g.length>1;
+          h+='<div class="offer'+(isBest?' best':'')+'"><span class="st">'+esc(it.s)+'</span><span class="nm">'+esc(it.n)+' · '+esc(it.per)+' · '+when(it,days)+tagHtml(it)+'</span><span class="pr">'+money(it.c)+'</span><span class="df">'+(isBest?'nejlevnější':'+'+money(it.c-best))+'</span></div>';
         });
         h+='</div>';
       });
-      var rest = items.filter(function(it){return !it.k;}).length;
-      if(rest) h+='<p class="sub">Dalších '+rest+' akcí bez srovnání najdeš v „Všechny akce“.</p>';
-    } else {
+      var rest=items.filter(function(it){return !it.k;}).length;
+      if(rest)h+='<p class="sub">Dalších '+rest+' akcí bez srovnání najdeš v „Všechny akce“.</p>';
+    }else{
       var by={};
       items.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it);});
-      STORES.forEach(function(s){
-        if(!by[s]) return;
-        h+='<div class="card"><h3>'+s+' <small>· '+by[s].length+' akcí</small></h3>';
+      storeList().forEach(function(s){
+        if(!by[s])return;
+        h+='<div class="card"><h3>'+esc(s)+' <small>· '+by[s].length+' akcí</small></h3>';
         by[s].forEach(function(it){
-          h+='<div class="item"><div class="mid"><div class="t">'+esc(it.n)+'</div>'+
-             '<div class="m">'+esc(it.per)+' · '+when(it)+tagHtml(it)+'</div></div>'+
-             '<div class="pr">'+money(it.p)+' Kč</div></div>';
+          h+='<div class="item"><div class="mid"><div class="t">'+esc(it.n)+'</div><div class="m">'+esc(it.per)+' · '+when(it,days)+tagHtml(it)+'</div></div><div class="pr">'+money(it.p)+' Kč</div></div>';
         });
         h+='</div>';
       });
     }
     box.innerHTML=h;
   }
-
   function renderFuel(){
-    var rows = FUEL.filter(function(r){return r[2]<=state.radius;});
-    var minB = Math.min.apply(null, rows.filter(function(r){return r[3]!=null;}).map(function(r){return r[3];}));
-    var minN = Math.min.apply(null, rows.filter(function(r){return r[4]!=null;}).map(function(r){return r[4];}));
-    var sorted = rows.slice().sort(function(a,b){return a[2]-b[2];});
-    var cb = rows.filter(function(r){return r[3]===minB;})[0];
-    var cn = rows.filter(function(r){return r[4]===minN;})[0];
+    var rows=DATA.fuel.filter(function(r){return r.km<=state.radius;});
+    if(!rows.length){$("fuelbox").innerHTML='<div class="empty">Žádné stanice v datech.</div>';return;}
+    var withB=rows.filter(function(r){return r.n95!=null;}),withN=rows.filter(function(r){return r.diesel!=null;});
+    var minB=Math.min.apply(null,withB.map(function(r){return r.n95;})),minN=Math.min.apply(null,withN.map(function(r){return r.diesel;}));
+    var cb=withB.filter(function(r){return r.n95===minB;})[0],cn=withN.filter(function(r){return r.diesel===minN;})[0];
     var h='<div class="card"><h3>Nejlevnější v okruhu '+state.radius+' km</h3>'+
-      '<div class="offer"><span class="st">Natural 95</span><span class="nm">'+esc(cb[0])+', '+esc(cb[1])+' · '+cb[2].toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minB)+'</span></div>'+
-      '<div class="offer"><span class="st">Nafta</span><span class="nm">'+esc(cn[0])+', '+esc(cn[1])+' · '+cn[2].toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minN)+'</span></div></div>';
+      '<div class="offer"><span class="st">Natural 95</span><span class="nm">'+esc(cb.brand)+', '+esc(cb.place)+' · '+cb.km.toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minB)+'</span></div>'+
+      '<div class="offer"><span class="st">Nafta</span><span class="nm">'+esc(cn.brand)+', '+esc(cn.place)+' · '+cn.km.toLocaleString("cs-CZ")+' km</span><span class="pr">'+money(minN)+'</span></div></div>';
     h+='<div class="card"><table><thead><tr><th>Stanice</th><th class="n">km</th><th class="n">N95</th><th class="n">Nafta</th></tr></thead><tbody>';
-    sorted.forEach(function(r){
-      h+='<tr><td>'+esc(r[0])+'<br><span style="color:var(--mute);font-size:12px">'+esc(r[1])+(r[5]?' · '+esc(r[5]):'')+'</span></td>'+
-         '<td class="n">'+r[2].toLocaleString("cs-CZ")+'</td>'+
-         '<td class="n'+(r[3]===minB?' min':'')+'">'+(r[3]==null?'–':money(r[3]))+'</td>'+
-         '<td class="n'+(r[4]===minN?' min':'')+'">'+(r[4]==null?'–':money(r[4]))+'</td></tr>';
+    rows.slice().sort(function(a,b){return a.km-b.km;}).forEach(function(r){
+      h+='<tr><td>'+esc(r.brand)+'<br><span style="color:var(--mute);font-size:12px">'+esc(r.place)+(r.note?' · '+esc(r.note):'')+'</span></td><td class="n">'+r.km.toLocaleString("cs-CZ")+'</td><td class="n'+(r.n95===minB?' min':'')+'">'+(r.n95==null?'–':money(r.n95))+'</td><td class="n'+(r.diesel===minN?' min':'')+'">'+(r.diesel==null?'–':money(r.diesel))+'</td></tr>';
     });
-    h+='</tbody></table></div>';
-    $("fuelbox").innerHTML=h;
+    $("fuelbox").innerHTML=h+'</tbody></table></div>';
   }
-
+  function renderEshop(){
+    var list=(DATA.eshop||[]),q=norm(state.q2.trim());
+    list=list.filter(function(o){return !q||norm(o.shop+" "+o.name+" "+(o.group||"")).indexOf(q)>=0;});
+    if(!list.length){
+      $("eshopbox").innerHTML='<div class="card"><p style="margin:0">'+esc((DATA.eshopNote)||"Zatím tu nic není.")+'</p></div>';
+      return;
+    }
+    var g={};
+    list.forEach(function(o){var k=o.group||o.name;(g[k]=g[k]||[]).push(o);});
+    var keys=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length||a.localeCompare(b,"cs");});
+    var h="";
+    keys.forEach(function(k){
+      var arr=g[k].slice().sort(function(a,b){return (a.price+(a.ship||0))-(b.price+(b.ship||0));});
+      h+='<div class="card"><h3>'+esc(k)+'</h3>';
+      arr.forEach(function(o,i){
+        var meta=[];
+        if(o.orig)meta.push('dříve '+money(o.orig)+' Kč');
+        if(o.real!=null)meta.push('reálná sleva '+o.real+' %');
+        if(o.ship!=null)meta.push(o.ship===0?'doprava zdarma':'doprava '+money(o.ship)+' Kč');
+        if(o.until)meta.push('do '+dm(o.until));
+        if(o.note)meta.push(o.note);
+        var isBest=i===0&&arr.length>1;
+        h+='<div class="offer'+(isBest?' best':'')+'"><span class="st">'+esc(o.shop)+'</span><span class="nm">'+(o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(o.name)+'</a>':esc(o.name))+(meta.length?' · '+esc(meta.join(' · ')):'')+'</span><span class="pr">'+money(o.price)+'</span></div>';
+      });
+      h+='</div>';
+    });
+    $("eshopbox").innerHTML=h;
+  }
   function setTab(t){
     state.tab=t;
-    ["food","fuel","tools"].forEach(function(id){ $(id).hidden = (id!==t); });
-    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
-      b.setAttribute("aria-selected", b.getAttribute("data-tab")===t);
-    });
-    if(t==="fuel") renderFuel();
+    ["food","fuel","tools"].forEach(function(id){$(id).hidden=(id!==t);});
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t);});
+    if(t==="fuel")renderFuel();
+    if(t==="tools")renderEshop();
   }
-
-  function renderAll(){ renderDays(); renderStores(); renderFood();
-    Array.prototype.forEach.call(document.querySelectorAll("#mode button"),function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-m")===state.mode);
-    });
-    $("noloy").setAttribute("aria-pressed", state.noloy);
+  function renderAll(){
+    renderDays();renderStores();renderFood();
+    Array.prototype.forEach.call(document.querySelectorAll("#mode button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===state.mode);});
+    $("noloy").setAttribute("aria-pressed",state.noloy);
   }
-
+  function renderFoot(){
+    var u=new Date(DATA.updated);
+    $("upd").textContent="Aktualizováno "+(isNaN(u)?DATA.updated:u.toLocaleString("cs-CZ",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}))+" · letáky řetězců, e-shopy, ceny paliv u Berouna";
+    var f="Zdroje: "+(DATA.sources||[]).map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+'</a>';}).join(" · ")+". Akce platí do vyprodání zásob.";
+    $("foot").innerHTML=f;
+  }
+  function init(){
+    var days=allDays(),t=isoToday();
+    state.day=(days.indexOf(t)>=0)?t:days[0];
+    storeList().forEach(function(s){state.stores[s]=true;});
+    renderAll();renderFoot();
+  }
   document.addEventListener("click",function(e){
-    var b=e.target.closest("button"); if(!b) return;
-    if(b.hasAttribute("data-tab")) setTab(b.getAttribute("data-tab"));
-    else if(b.hasAttribute("data-d")){ state.day=+b.getAttribute("data-d"); renderAll(); }
-    else if(b.hasAttribute("data-s")){ var s=b.getAttribute("data-s"); state.stores[s]=!state.stores[s]; renderAll(); }
-    else if(b.hasAttribute("data-m")){ state.mode=b.getAttribute("data-m"); renderAll(); }
-    else if(b.id==="noloy"){ state.noloy=!state.noloy; renderAll(); }
-    else if(b.hasAttribute("data-r")){ state.radius=+b.getAttribute("data-r");
-      Array.prototype.forEach.call(document.querySelectorAll("#radius button"),function(x){ x.setAttribute("aria-pressed", x===b); });
-      renderFuel(); }
+    var b=e.target.closest("button");if(!b||!DATA)return;
+    if(b.hasAttribute("data-tab"))setTab(b.getAttribute("data-tab"));
+    else if(b.hasAttribute("data-d")){state.day=b.getAttribute("data-d");renderAll();}
+    else if(b.hasAttribute("data-s")){var s=b.getAttribute("data-s");state.stores[s]=!state.stores[s];renderAll();}
+    else if(b.hasAttribute("data-m")){state.mode=b.getAttribute("data-m");renderAll();}
+    else if(b.id==="noloy"){state.noloy=!state.noloy;renderAll();}
+    else if(b.hasAttribute("data-r")){state.radius=+b.getAttribute("data-r");Array.prototype.forEach.call(document.querySelectorAll("#radius button"),function(x){x.setAttribute("aria-pressed",x===b);});renderFuel();}
   });
-  $("q").addEventListener("input",function(e){ state.q=e.target.value; renderFood(); });
-
-  renderAll();
+  $("q").addEventListener("input",function(e){state.q=e.target.value;if(DATA)renderFood();});
+  $("q2").addEventListener("input",function(e){state.q2=e.target.value;if(DATA)renderEshop();});
+  fetch("data.json?v="+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){DATA=d;init();}).catch(function(err){
+    $("upd").textContent="";
+    $("list").innerHTML='<div class="note">Nepodařilo se načíst data.json ('+esc(err.message||err)+'). Otevři stránku přes web, ne jako soubor z disku.</div>';
+  });
 })();
 </script>
 </body>
